@@ -98,11 +98,11 @@ export enum WordPracticeMode {
   IdentifyOnly = 2, // 独立自测模式
   DictationOnly = 3, // 独立默写模式
   ListenOnly = 4, // 独立听写模式
-  Shuffle = 5, // 随机复习模式
+  Shuffle = 5, // Véletlen ismétlés模式
   Review = 6, // 复习模式
   // words-test
-  ShuffleWordsTest = 7, // 单词测试模式
-  ReviewWordsTest = 8, // 单词测试模式
+  ShuffleWordsTest = 7, // Szóteszt模式
+  ReviewWordsTest = 8, // Szóteszt模式
   Custom = 9, // 自定义流程
 }
 
@@ -172,7 +172,7 @@ export enum WordPracticeStage {
 export enum IdentifyMethod {
   // 自我评估
   SelfAssessment = 0,
-  // 单词测试
+  // Szóteszt
   WordTest = 1,
   // 快速自测
   QuickIdentify = 2,

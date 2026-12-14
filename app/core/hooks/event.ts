@@ -174,7 +174,7 @@ export function useEventListener(type: string, listener: EventListenerOrEventLis
       const handleCompositionStart = () => {
         // console.log('handleCompositionStart',Date.now())
         isComposing = true
-        Toast.warning('请切换到英文输入')
+        Toast.warning('Válts angol billentyűzetkiosztásra')
       }
 
       const handleCompositionEnd = (event: CompositionEvent) => {
@@ -320,7 +320,7 @@ export function useStartKeyboardEventListener() {
   useEventListener('keydown', (e: KeyboardEvent) => {
     // console.log('keydown', e)
     // debugger
-    //解决无法复制、全选的问题
+    //解决无法复制、Összes kijelölése的问题
     if ((e.ctrlKey || e.metaKey) && ['KeyC', 'KeyA', 'KeyD'].includes(e.code)) return
     if (!window?.disableEventListener) {
       let shortcutKey = getShortcutKey(e)

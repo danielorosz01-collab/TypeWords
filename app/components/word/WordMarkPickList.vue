@@ -27,9 +27,9 @@ const chooseAllIndexes = ref<number[]>([])
 const chooseAllMode = ref<PaintMode | null>(null)
 
 const modeLabels: Record<PaintMode, string> = {
-  know: '我认识',
-  unknown: '不认识',
-  mastered: '已掌握',
+  know: 'Ismerem',
+  unknown: 'Nem ismerem',
+  mastered: 'Megtanult',
 }
 
 /** 与当前顶部模式同色则取消标记，否则设为当前模式。 */
@@ -100,7 +100,7 @@ function chooseAll() {
     selectedIndexes.push(index)
   })
   if (!selectedIndexes.length) {
-    Toast.info('所有单词均已标记')
+    Toast.info('Minden szó meg van jelölve')
     return
   }
   chooseAllIndexes.value = selectedIndexes
@@ -112,14 +112,14 @@ watch(paintMode, resetChooseAll)
 
 <template>
   <div class="word-mark-pick-list text-xl flex flex-col gap-3 w-full pt-10">
-    <Header title="批量标记" @click="emit('back')"></Header>
+    <Header title="Tömeges jelölés" @click="emit('back')"></Header>
     <div>
-      操作说明：先选择分类，再点击单词进行标记。再次点击相同分类可取消，切换分类后点击可直接改标。
-      <div class="font-bold">未标记和标为“不认识”的单词将进入后续练习。</div>
+      Használat: előbb válassz kategóriát, majd kattints a szavakra a jelöléshez. Ugyanarra a kategóriára újra kattintva visszavonod, másik kategóriával átjelölöd.
+      <div class="font-bold">A jelöletlen és a „Nem ismerem” jelölésű szavak a további gyakorlásba kerülnek.</div>
     </div>
     <div class="flex items-center justify-between">
       <div class="flex items-center gap-2">
-        <div>当前标记:</div>
+        <div>Jelenlegi jelölés:</div>
         <button
           v-for="mode in ['know', 'unknown', 'mastered'] as const"
           :key="mode"
@@ -131,13 +131,13 @@ watch(paintMode, resetChooseAll)
           {{ modeLabels[mode] }}
         </button>
       </div>
-      <BaseButton type="info" @click="chooseAll">{{ chooseAllMode ? '取消全选' : '全选' }}</BaseButton>
+      <BaseButton type="info" @click="chooseAll">{{ chooseAllMode ? 'Kijelölés megszüntetése' : 'Összes kijelölése' }}</BaseButton>
     </div>
     <div class="text-sm color-[var(--color-font-3)]">
-      省时技巧：先标记数量较少的一类，再切换到多数类别点击“全选”，即可补齐未标记单词；再次点击可撤销本次全选，已有标记不会被覆盖。
+      Időtakarékos tipp: előbb a kisebb csoportot jelöld, majd a nagyobb kategóriánál kattints az „Összes kijelölése” gombra; ez csak a jelöletlen szavakat tölti ki, újabb kattintással visszavonható.
     </div>
 
-    <div class="word-grid" role="list" aria-label="单词列表">
+    <div class="word-grid" role="list" aria-label="Szólista">
       <div
         v-for="(item, index) in words"
         :key="index"
@@ -151,7 +151,7 @@ watch(paintMode, resetChooseAll)
     </div>
 
     <div class="center pt-1">
-      <BaseButton type="primary" size="large" @click="onComplete">完成标记</BaseButton>
+      <BaseButton type="primary" size="large" @click="onComplete">Jelölés kész</BaseButton>
     </div>
   </div>
 </template>

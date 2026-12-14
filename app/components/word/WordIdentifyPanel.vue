@@ -3,7 +3,7 @@
  * WordIdentifyPanel — 自测 / WordTest UI
  *
  * 从 TypeWord 拆出，负责：
- * - 自评三按钮（认识/不认识/已掌握）+ 快捷键绑定
+ * - 自评三按钮（认识/Nem ismerem/Megtanult）+ 快捷键绑定
  * - WordTest 四选项选择 + 快捷键绑定
  * - 选择结果展示
  */
@@ -85,12 +85,12 @@ useEventsByWatch(
 
 const text = $computed(() => {
   if (!completeSelect) {
-    return '请选择 或 直接拼写'
+    return 'Válassz, vagy írd be a szót'
   } else {
     if (isCorrect) {
-      return '按空格键继续'
+      return 'Nyomj szóközt a folytatáshoz'
     } else {
-      return '请输入单词'
+      return 'Írd be a szót'
     }
   }
 })
@@ -115,22 +115,22 @@ const text = $computed(() => {
       <template #reference>
         <div class="p-1">
           <ul class="pl-4 my-0">
-            <li>直接拼写：直接输入单词；开始输入后，该词会自动标记为 <span class="font-bold">“不认识”</span></li>
+            <li>Közvetlen beírás: gépeld be a szót; ilyenkor automatikusan ezt a jelölést kapja: <span class="font-bold">„Nem ismerem”</span></li>
             <li>
               快速标记：{{
                 `${$t('shortcut')}(${settingStore.shortcutKeyMap[ShortcutKey.KnowWord]}/${settingStore.shortcutKeyMap[ShortcutKey.UnknownWord]}/${settingStore.shortcutKeyMap[ShortcutKey.MasteredWord]})`
               }}
-              分别标记为“我认识 / 不认识 / 已掌握
+              jelölés: „Ismerem / Nem ismerem / Megtanult
             </li>
             <li>
               选择答案：按{{
                 `${$t('shortcut')}(${settingStore.shortcutKeyMap[ShortcutKey.SelfTestingChooseA]}/${settingStore.shortcutKeyMap[ShortcutKey.SelfTestingChooseB]}/${settingStore.shortcutKeyMap[ShortcutKey.SelfTestingChooseC]}/${settingStore.shortcutKeyMap[ShortcutKey.SelfTestingChooseD]})`
               }}，或点击 A～D
             </li>
-            <li>批量标记：点击右侧按钮，可一次标记多个单词</li>
+            <li>Tömeges jelölés: a jobb oldali gombbal egyszerre több szót jelölhetsz</li>
           </ul>
           <div class="opacity-50 flex items-center">
-            <span>提示：快捷键可在设置中修改</span>
+            <span>Tipp: a gyorsbillentyűk a beállításokban módosíthatók</span>
           </div>
         </div>
       </template>
@@ -152,14 +152,14 @@ const text = $computed(() => {
       :keyboard="`${$t('shortcut')}(${settingStore.shortcutKeyMap[ShortcutKey.MasteredWord]})`"
       size="large"
       @click="mastered"
-      >已掌握
+      >Megtanult
     </BaseButton>
 
     <div class="flex gap-2 center absolute! right-0">
-      <Tooltip :title="`${settingStore.showWordQuestion ? '关闭' : '开启'}答案选项`">
+      <Tooltip :title="`${settingStore.showWordQuestion ? 'Kikapcsolás:' : 'Bekapcsolás:'} válaszlehetőségek`">
         <Switch type="info" v-model="settingStore.showWordQuestion" />
       </Tooltip>
-      <BaseButton type="text" keyboard="批量标记" class="" @click="emit('quickMark')">
+      <BaseButton type="text" keyboard="Tömeges jelölés" class="" @click="emit('quickMark')">
         <IconFluentMultiselectRtl20Regular />
       </BaseButton>
     </div>

@@ -16,12 +16,12 @@ let showTranslate = $ref(false)
 </script>
 
 <template>
-  <Dialog v-model="model" padding title="任务">
+  <Dialog v-model="model" padding title="Feladat">
     <div class="pb-4 h-80vh flex gap-4">
       <div class="h-full flex flex-col gap-2">
         <div class="flex justify-between items-center">
           <span class="title">新词 {{ data.new.length }} 个</span>
-          <Checkbox v-model="showTranslate">翻译</Checkbox>
+          <Checkbox v-model="showTranslate">Jelentés</Checkbox>
         </div>
         <BaseTable
           class="overflow-auto flex-1 w-85"

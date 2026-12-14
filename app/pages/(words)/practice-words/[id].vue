@@ -154,7 +154,7 @@ function scheduleVisibilityResume() {
       if (document.hidden || showRemoteReloadDialog) return
       if (!canAutoResumeVisibilityTimer(statStore)) return
       statStore.resumeTimer()
-      Toast.success('已自动恢复计时')
+      Toast.success('Az időmérés automatikusan folytatódott')
     }, 1500)
   }
 }
@@ -173,7 +173,7 @@ async function checkRemotePracticeUpdate(): Promise<boolean> {
     return true
   } catch (error) {
     if (error instanceof UnsupportedPracticeCacheVersionError) {
-      Toast.error('远端练习缓存来自更高版本，请升级后再继续')
+      Toast.error('A távoli gyakorlási adat újabb verzióból származik, frissíts a folytatáshoz')
     } else {
       console.error('[practice] 检查远端练习进度失败', error)
     }
@@ -202,23 +202,23 @@ async function reloadRemotePracticeSession(): Promise<boolean> {
     knownCacheUpdatedAt = Math.max(knownCacheUpdatedAt, pendingRemoteUpdatedAt, Date.now())
     pendingRemoteUpdatedAt = 0
     if (!cache) {
-      Toast.warning('远端练习已结束或缓存已清空')
+      Toast.warning('A távoli gyakorlás befejeződött vagy törölve lett')
       await router.push('/words')
       return true
     }
     if (!session.applyPracticeCache(cache)) {
-      Toast.error('远端练习进度无效，无法重新加载')
+      Toast.error('A távoli haladás érvénytelen, nem tölthető be újra')
       return false
     }
     resetSameWordAfterViewUpdate(previousWord)
-    Toast.success('已加载其他设备的最新进度')
+    Toast.success('Betöltve a másik eszköz legfrissebb haladása')
     return true
   } catch (error) {
     if (error instanceof UnsupportedPracticeCacheVersionError) {
-      Toast.error('远端练习缓存来自更高版本，请升级后再继续')
+      Toast.error('A távoli gyakorlási adat újabb verzióból származik, frissíts a folytatáshoz')
     } else {
       console.error('[practice] 加载远端练习进度失败', error)
-      Toast.error('远端进度加载失败，请稍后重试')
+      Toast.error('Nem sikerült betölteni a távoli haladást, próbáld később')
     }
     return false
   } finally {
@@ -263,7 +263,7 @@ async function loadDict() {
       if (!dict.custom) dict = await _getDictDataByUrl(dict)
       if (!dict.words.length) {
         router.push('/words')
-        return Toast.warning('没有单词可学习！')
+        return Toast.warning('Nincs tanulható szó!')
       }
       store.changeDict(dict)
       await initData(null, true)
@@ -286,7 +286,7 @@ async function initData(initVal?: TaskWords, init: boolean = false) {
         d = await wordPersistence.load()
       } catch (error) {
         if (!(error instanceof UnsupportedPracticeCacheVersionError)) throw error
-        Toast.error('练习缓存来自更高版本，请升级后再继续')
+        Toast.error('A gyakorlási adat újabb verzióból származik, frissíts a folytatáshoz')
         await router.push('/words')
         return
       }
@@ -304,7 +304,7 @@ async function initData(initVal?: TaskWords, init: boolean = false) {
     console.log('initData')
     //不能直接赋值，会导致 inject 的数据为默认值
     if (!session.initializeTask(initVal)) {
-      Toast.warning('没有可学习的单词！')
+      Toast.warning('Nincs tanulható szó!')
       router.push('/words')
       return
     }
@@ -326,7 +326,7 @@ async function initData(initVal?: TaskWords, init: boolean = false) {
 
 /**
  * 会话切换后，新的 Word 引用会由 TypeWord 的 props watcher 自动重置。
- * 若切换前后仍是同一个引用（如“重学一遍”），则等新会话 props 刷新后补发重置事件。
+ * 若切换前后仍是同一个引用（如“Újratanulás”），则等新会话 props 刷新后补发重置事件。
  */
 function resetSameWordAfterViewUpdate(previousWord: Word) {
   const targetWord = word
@@ -340,7 +340,7 @@ function resetSameWordAfterViewUpdate(previousWord: Word) {
 async function complete() {
   if (!isComplete) {
     let start = Date.now()
-    console.log('全完学完了')
+    console.log('Mindent megtanultál')
     statStore.wrong = data.allWrongWords.length
     isComplete = true
     settling = true
@@ -359,7 +359,7 @@ async function complete() {
         await dataSync.saveDictState(store.$state, { pullWhenRemoteNewer: false })
       } catch (error) {
         console.error('[practice] 远端结算同步失败', error)
-        Toast.error('本地结算已完成，远端同步失败，可稍后重试')
+        Toast.error('A helyi összesítés kész, a távoli szinkronizálás nem sikerült, próbáld később')
       }
 
       await wordPersistence.clear()
@@ -378,7 +378,7 @@ async function complete() {
       window.umami?.track('endStudyWord', trackData)
     } catch (error) {
       console.error('[practice] 本地结算失败', error)
-      Toast.error('结算失败，请重试')
+      Toast.error('Az összesítés nem sikerült, próbáld újra')
     } finally {
       settling = false
       runtimeStore.globalLoading = false
@@ -420,7 +420,7 @@ async function savePracticeDataIns() {
       knownCacheUpdatedAt = Math.max(knownCacheUpdatedAt, Date.now())
     } catch (error) {
       console.error('[practice] 保存练习缓存失败', error)
-      Toast.error('练习进度保存失败，请稍后重试')
+      Toast.error('Nem sikerült menteni a haladást, próbáld később')
     } finally {
       runtimeStore.globalLoading = false
     }
@@ -454,7 +454,7 @@ function toggleConciseMode() {
 
 async function repeat() {
   const previousWord = word
-  console.log('重学一遍')
+  console.log('Újratanulás')
   wordPersistence.clear()
   await initData(session.createRepeatTask())
   resetSameWordAfterViewUpdate(previousWord)
@@ -465,7 +465,7 @@ async function continueStudy() {
   wordPersistence.clear()
   const temp = session.createNextTask(isComplete)
   if (!temp.new.length && !temp.review.length) {
-    Toast.warning('当前没有可学习的单词')
+    Toast.warning('Jelenleg nincs tanulható szó')
     return
   }
   await initData(temp)
@@ -476,14 +476,14 @@ async function jumpToGroup(group: number) {
   const previousWord = word
   window?.umami?.track('jumpToGroup')
   wordPersistence.clear()
-  console.log('没学完，强行跳过', group)
+  console.log('Nincs kész, mégis továbblépek', group)
   await initData(session.createTaskFromGroup(group))
   resetSameWordAfterViewUpdate(previousWord)
 }
 
 function randomWrite() {
   window?.umami?.track('randomWrite')
-  console.log('随机默写')
+  console.log('Véletlen fejből írás')
   session.randomWrite()
 }
 
@@ -547,7 +547,7 @@ useEvents([
             :anim="statStore.timerPauseReason !== 'auto_visibility'"
             :shadow="false"
             :showClose="true"
-            :message="statStore.timerPauseReason === 'auto_idle' ? '已连续 3 分钟无键盘操作，计时已暂停' : '计时已暂停'"
+            :message="statStore.timerPauseReason === 'auto_idle' ? '3 perce nem gépeltél, az időmérés szünetel' : 'Az időmérés szünetel'"
             @close="statStore.resumeTimer"
           />
         </div>
@@ -596,12 +596,12 @@ useEvents([
             <BaseIcon
               v-if="taskWords.new.length"
               @click="continueStudy"
-              :title="`下一组(${settingStore.shortcutKeyMap[ShortcutKey.NextChapter]})`"
+              :title="`Következő csoport (${settingStore.shortcutKeyMap[ShortcutKey.NextChapter]})`"
             >
               <IconFluentArrowRight16Regular class="arrow" width="22" />
             </BaseIcon>
 
-            <BaseIcon @click="randomWrite" :title="`随机默写(${settingStore.shortcutKeyMap[ShortcutKey.RandomWrite]})`">
+            <BaseIcon @click="randomWrite" :title="`Véletlen fejből írás (${settingStore.shortcutKeyMap[ShortcutKey.RandomWrite]})`">
               <IconFluentArrowShuffle16Regular class="arrow" width="22" />
             </BaseIcon>
           </div>
@@ -636,10 +636,10 @@ useEvents([
   />
   <Dialog
     v-model="showRemoteReloadDialog"
-    title="检测到其他设备的新进度，是否重新加载？"
-    content="重新加载将使用其他设备的最新练习进度；保留当前进度则继续本页练习。"
-    confirm-button-text="重新加载"
-    cancel-button-text="保留当前进度"
+    title="Újabb haladást találtunk egy másik eszközön. Betöltsük?"
+    content="Betöltéskor a másik eszköz haladásával folytatod; ha megtartod, ezen az oldalon folytatod."
+    confirm-button-text="Betöltés"
+    cancel-button-text="Jelenlegi megtartása"
     :footer="true"
     :padding="true"
     :show-close="false"

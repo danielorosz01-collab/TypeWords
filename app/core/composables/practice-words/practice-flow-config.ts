@@ -308,7 +308,7 @@ export function getFlowConfig(flowId: string): PracticeFlowConfig {
 
 /**
  * 列出所有内置 flowId。
- * 【Phase 3 编排页「恢复默认」会用】
+ * 【Phase 3 编排页「Alapértelmezés visszaállítása」会用】
  */
 export function getAllBuiltinFlowIds(): string[] {
   return Object.keys(BUILTIN_FLOWS)

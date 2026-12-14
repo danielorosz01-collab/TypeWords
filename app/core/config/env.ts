@@ -44,11 +44,11 @@ export const DICT_LIST = {
 }
 
 export const SoundFileOptions = [
-  { value: '机械键盘', label: '机械键盘' },
-  { value: '机械键盘1', label: '机械键盘1' },
-  { value: '机械键盘2', label: '机械键盘2' },
-  { value: '老式机械键盘', label: '老式机械键盘' },
-  { value: '笔记本键盘', label: '笔记本键盘' },
+  { value: '机械键盘', label: 'Mechanikus billentyűzet' },
+  { value: '机械键盘1', label: 'Mechanikus billentyűzet 1' },
+  { value: '机械键盘2', label: 'Mechanikus billentyűzet 2' },
+  { value: '老式机械键盘', label: 'Régi mechanikus billentyűzet' },
+  { value: '笔记本键盘', label: 'Laptop-billentyűzet' },
 ]
 export const APP_VERSION = {
   key: 'type-words-app-version',
@@ -179,28 +179,28 @@ export const WordPracticeModeStageMap: Record<WordPracticeMode, WordPracticeStag
   [WordPracticeMode.ReviewWordsTest]: null,
 }
 export const WordPracticeStageNameMap: Record<WordPracticeStage, string> = {
-  [WordPracticeStage.FollowWriteNewWord]: '跟写新词',
-  [WordPracticeStage.IdentifyNewWord]: '自测新词',
-  [WordPracticeStage.ListenNewWord]: '听写新词',
-  [WordPracticeStage.DictationNewWord]: '默写新词',
-  [WordPracticeStage.FollowWriteReview]: '跟写旧词',
-  [WordPracticeStage.IdentifyReview]: '自测旧词',
-  [WordPracticeStage.ListenReview]: '听写旧词',
-  [WordPracticeStage.DictationReview]: '默写旧词',
-  [WordPracticeStage.Complete]: '完成学习',
-  [WordPracticeStage.Shuffle]: '随机复习',
+  [WordPracticeStage.FollowWriteNewWord]: 'Új szavak utánírása',
+  [WordPracticeStage.IdentifyNewWord]: 'Új szavak önellenőrzése',
+  [WordPracticeStage.ListenNewWord]: 'Új szavak diktálása',
+  [WordPracticeStage.DictationNewWord]: 'Új szavak fejből írása',
+  [WordPracticeStage.FollowWriteReview]: 'Régi szavak utánírása',
+  [WordPracticeStage.IdentifyReview]: 'Régi szavak önellenőrzése',
+  [WordPracticeStage.ListenReview]: 'Régi szavak diktálása',
+  [WordPracticeStage.DictationReview]: 'Régi szavak fejből írása',
+  [WordPracticeStage.Complete]: 'Tanulás befejezése',
+  [WordPracticeStage.Shuffle]: 'Véletlen ismétlés',
 }
 export const WordPracticeModeNameMap: Record<WordPracticeMode, string> = {
-  [WordPracticeMode.System]: '学习',
-  [WordPracticeMode.Free]: '自由练习',
-  [WordPracticeMode.IdentifyOnly]: '自测',
-  [WordPracticeMode.DictationOnly]: '默写',
-  [WordPracticeMode.ListenOnly]: '听写',
-  [WordPracticeMode.Shuffle]: '随机复习',
-  [WordPracticeMode.Review]: '复习',
-  [WordPracticeMode.ShuffleWordsTest]: '随机单词测试',
-  [WordPracticeMode.ReviewWordsTest]: '单词测试',
-  [WordPracticeMode.Custom]: '自定义',
+  [WordPracticeMode.System]: 'Tanulás',
+  [WordPracticeMode.Free]: 'Szabad gyakorlás',
+  [WordPracticeMode.IdentifyOnly]: 'Önellenőrzés',
+  [WordPracticeMode.DictationOnly]: 'Fejből írás',
+  [WordPracticeMode.ListenOnly]: 'Diktálás',
+  [WordPracticeMode.Shuffle]: 'Véletlen ismétlés',
+  [WordPracticeMode.Review]: 'Ismétlés',
+  [WordPracticeMode.ShuffleWordsTest]: 'Véletlenszerű szóteszt',
+  [WordPracticeMode.ReviewWordsTest]: 'Szóteszt',
+  [WordPracticeMode.Custom]: 'Egyéni',
 }
 export const WordPracticeModeUrlMap: Record<WordPracticeMode, string> = {
   [WordPracticeMode.System]: '/practice-words',

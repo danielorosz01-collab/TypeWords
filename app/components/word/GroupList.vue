@@ -87,7 +87,7 @@ const emit = defineEmits<{
               v-for="value in store.groupLength"
               :key="value"
             >
-              <Radio :value="value" :label="`第${value}组`" />
+              <Radio :value="value" :label="`${value}. csoport`" />
               <span class="text-sm ml-2">{{ getGroupWordCount(value) }}词</span>
             </div>
           </div>

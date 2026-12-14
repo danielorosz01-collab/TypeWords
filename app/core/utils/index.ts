@@ -294,13 +294,13 @@ export function msToHourMinute(ms: number, en: boolean = false) {
   const totalMinutes = Math.floor(d.asMinutes())
   const hours = Math.floor(totalMinutes / 60)
   const minutes = totalMinutes % 60
-  if (hours) return `${hours}${en ? 'h' : '小时'}${minutes}${en ? 'm' : '分钟'}`
-  if (minutes) return `${minutes}${en ? 'm' : '分钟'}`
-  return `${Math.floor(d.asSeconds())}秒`
+  if (hours) return `${hours}${en ? 'h' : ' óra '}${minutes}${en ? 'm' : ' perc'}`
+  if (minutes) return `${minutes}${en ? 'm' : ' perc'}`
+  return `${Math.floor(d.asSeconds())} mp`
 }
 
 export function msToMinute(ms: number, en: boolean = false) {
-  return `${Math.floor(dayjs.duration(ms).asMinutes())}${en ? 'm' : '分钟'}`
+  return `${Math.floor(dayjs.duration(ms).asMinutes())}${en ? 'm' : ' perc'}`
 }
 
 //获取完成天数
@@ -440,7 +440,7 @@ export function convertToWord(raw: any) {
   if (relWordsText) {
     const relLines = relWordsText.split('\n').filter(Boolean)
     if (relLines.length > 0) {
-      root = safeString(relLines[0].replace(/^词根:/, ''))
+      root = safeString(relLines[0].replace(/^Szótő:/, ''))
       let currentPos = ''
       let currentWords = []
 
@@ -637,7 +637,7 @@ export async function loadJsLib(key: string, url: string) {
           // @ts-ignore
           resolve(window[key])
         } catch (err: any) {
-          reject(`${key} 加载失败: ${err.message}`)
+          reject(`${key} Betöltési hiba: ${err.message}`)
         }
       }
     } else {
@@ -646,7 +646,7 @@ export async function loadJsLib(key: string, url: string) {
       // @ts-ignore
       script.onload = () => resolve(window[key])
     }
-    script.onerror = () => reject(key + ' 加载失败')
+    script.onerror = () => reject(key + ' Betöltési hiba')
     document.head.appendChild(script)
   })
 }

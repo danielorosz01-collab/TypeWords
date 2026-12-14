@@ -5,7 +5,7 @@
  * 从 [id].vue 模板提取，负责：
  * - ConflictNotice（首次输入法冲突提示）
  * - CollectNotice（收藏引导弹窗）
- * - ConflictNotice2（无法输入？弹窗）
+ * - ConflictNotice2（Nem tudsz gépelni?弹窗）
  * - Shepherd Tour 初始化
  */
 import { watchOnce } from '@vueuse/core'
@@ -63,11 +63,11 @@ watchOnce(
         })
         tour.addStep({
           id: 'step5',
-          text: '这里可以练习拼写单词，只需要按下键盘上对应的按键即可，没有输入框！',
+          text: 'Itt gyakorolhatod a szavak helyesírását: csak nyomd le a megfelelő billentyűket, nincs beviteli mező!',
           attachTo: { element: '#word', on: 'bottom' },
           buttons: [
             {
-              text: '关闭',
+              text: 'Kikapcsolás:',
               action() {
                 settingStore.first = false
                 tour.next()

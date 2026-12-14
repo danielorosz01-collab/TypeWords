@@ -254,7 +254,7 @@ export function createPracticeWordNavigator(deps: NavigatorDeps) {
   function runStepAdvance(): boolean {
     const data = deps.getPracticeData()
     const taskWords = deps.getTaskWords()
-    // onEnd/错词清空期间仍可能新增已掌握或主动跳过词，推进前再收敛一次。
+    // onEnd/错词清空期间仍可能新增Megtanult或主动跳过词，推进前再收敛一次。
     filterWorkingWords()
 
     // 空 Node/Step 在游标层迭代跳过，不能调用 next() 伪造“完成了一个空单词”。
@@ -298,7 +298,7 @@ export function createPracticeWordNavigator(deps: NavigatorDeps) {
   function runWrongWordRetry(action: PracticeWrongWordClearAction) {
     const data = deps.getPracticeData()
     // 实际 practiceType 由 resolvePhaseByCtxCursor 从 action.templateId 派生，无需在此设置
-    deps.notify?.('info', '还有错词，继续巩固一下吧')
+    deps.notify?.('info', 'Még vannak hibás szavak, gyakoroljuk még egy kicsit')
     console.log(`[Nav] 还有错词，进入错词清空（templateId=${action.templateId}）`)
     data.words = shuffle(cloneDeep(data.wrongWords))
     data.index = 0
@@ -426,7 +426,7 @@ export function createPracticeWordNavigator(deps: NavigatorDeps) {
     }
 
     // ── 情形 3：普通主步骤词表练完 → 更新 Node 输出并进入 onEnd 队列 ──
-    // 普通 Step 只移除已掌握/主动跳过词；Identify 中认识的词也已进入排除列表，
+    // 普通 Step 只移除Megtanult/主动跳过词；Identify 中认识的词也已进入排除列表，
     // 因而自测 Step 的输出自然只剩 unknown/答错词。错词清空期间不会改写这份输出。
     filterWorkingWords()
     if (ownerPhase.onEnd.length > 0) {
@@ -450,7 +450,7 @@ export function createPracticeWordNavigator(deps: NavigatorDeps) {
     let countAsTyping = isTyping
     let shouldIgnoreLoop = ignoreLoop
 
-    // 已掌握/主动跳过的连续单词在同一推进循环内消费，避免递归造成深栈和重复进入。
+    // Megtanult/主动跳过的连续单词在同一推进循环内消费，避免递归造成深栈和重复进入。
     while (true) {
       const data = deps.getPracticeData()
       const word = deps.getCurrentWord()
@@ -479,7 +479,7 @@ export function createPracticeWordNavigator(deps: NavigatorDeps) {
   function prev() {
     const data = deps.getPracticeData()
     if (data.index === 0) {
-      deps.notify?.('warning', '已经是第一个了~')
+      deps.notify?.('warning', 'Ez már az első~')
     } else {
       data.index--
     }

@@ -56,8 +56,8 @@ function calcWeekList() {
 // 监听 model 弹窗打开时重新计算
 watch([model, () => props.loading], ([open, loading]) => {
   if (open && !loading) {
-    console.log('计算本周学习记录')
-    calcWeekList() // 计算本周学习记录
+    console.log('Heti tanulás számítása')
+    calcWeekList() // Heti tanulás számítása
   }
 })
 
@@ -141,7 +141,7 @@ const encouragementText = $computed(() => {
           </div>
 
           <div>
-            <div class="font-medium text-lg text-center mb-2">错词统计</div>
+            <div class="font-medium text-lg text-center mb-2">Hibás szavak statisztikája</div>
             <div class="flex gap-space flex-wrap max-w-150">
               <span
                 class="bg-[var(--bg-card-secend)] py-1 px-2 rounded-md"
@@ -223,8 +223,8 @@ const encouragementText = $computed(() => {
         </div>
         <div class="h-full w-full center flex-col absolute top-0 left-0 space-y-2" v-if="loading">
           <IconEosIconsLoading class="text-3xl" />
-          <div>结算中...</div>
-          <div>请耐心等待，刷新页面可能导致数据丢失</div>
+          <div>Összesítés...</div>
+          <div>Kérlek, várj türelemmel; az oldal frissítése adatvesztéssel járhat</div>
         </div>
       </div>
     </div>

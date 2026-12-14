@@ -72,13 +72,13 @@ export const getDefaultBaseState = (): BaseState => ({
   load: false,
   word: {
     bookList: [
-      getDefaultDict({ id: DictId.wordCollect, enName: DictId.wordCollect, name: '收藏', system: true }),
-      getDefaultDict({ id: DictId.wordWrong, enName: DictId.wordWrong, name: '错词', system: true }),
+      getDefaultDict({ id: DictId.wordCollect, enName: DictId.wordCollect, name: 'Kedvencek', system: true }),
+      getDefaultDict({ id: DictId.wordWrong, enName: DictId.wordWrong, name: 'Hibás szavak', system: true }),
       getDefaultDict({
         id: DictId.wordKnown,
         enName: DictId.wordKnown,
-        name: '已掌握',
-        description: '已掌握后的单词不会出现在练习中',
+        name: 'Megtanult',
+        description: 'A megtanult szavak nem kerülnek elő gyakorláskor',
         system: true,
       }),
     ],
@@ -86,7 +86,7 @@ export const getDefaultBaseState = (): BaseState => ({
   },
   article: {
     bookList: [
-      getDefaultDict({ id: DictId.articleCollect, enName: DictId.articleCollect, name: '收藏', system: true }),
+      getDefaultDict({ id: DictId.articleCollect, enName: DictId.articleCollect, name: 'Kedvencek', system: true }),
     ],
     studyIndex: -1,
   },
@@ -197,7 +197,7 @@ export const useBaseStore = defineStore('base', {
           }
           resolve(null)
         } catch (e) {
-          console.error('读取本地dict数据失败', e)
+          console.error('Nem sikerült beolvasni a helyi szótáradatokat', e)
           resolve(null)
         }
       })

@@ -348,7 +348,7 @@ async function nextSentence() {
     sentenceIndex = 0
     sectionIndex++
     if (!props.article.sections[sectionIndex]) {
-      console.log('打完了')
+      console.log('Kész')
       runtimeStore.globalLoading = true
       await articlePersistence.clear()
       runtimeStore.globalLoading = false

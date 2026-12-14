@@ -20,7 +20,7 @@ async function migrateFromOldSite() {
     var LS_KEYS = ['PracticeSaveWord', 'PracticeSaveArticle']
     const migrateWin = window.open(`${OLD_ORIGIN}/migrate.html`, '_blank', 'width=400,height=400')
 
-    if (!migrateWin) return reject('弹窗被阻止，请在网址输入栏最右边，点击允许弹窗')
+    if (!migrateWin) return reject('A felugró ablak le van tiltva; a címsor jobb szélén engedélyezd a felugró ablakokat')
 
     async function onMessage(event) {
       if (event.origin !== OLD_ORIGIN) return
@@ -52,7 +52,7 @@ async function migrateFromOldSite() {
     const timer = setInterval(() => {
       if (!migrateWin || migrateWin.closed) {
         clearInterval(timer)
-        reject('迁移窗口已关闭')
+        reject('Az átköltöztetési ablak bezárult')
       } else {
         try {
           migrateWin.postMessage({ type: 'REQUEST_MIGRATION_DATA' }, OLD_ORIGIN)
@@ -68,13 +68,13 @@ async function transfer() {
   try {
     await migrateFromOldSite()
     localStorage.setItem('__migrated_from_2study_top__', '1')
-    console.log('迁移完成')
-    Toast.success('迁移完成')
+    console.log('Az átköltöztetés kész')
+    Toast.success('Az átköltöztetés kész')
     model.value = false
     emit('ok')
   } catch (e) {
-    Toast.error('迁移失败：' + e)
-    console.error('迁移失败', e)
+    Toast.error('Az átköltöztetés nem sikerült:' + e)
+    console.error('Az átköltöztetés nem sikerült', e)
   }
 }
 </script>
@@ -94,7 +94,7 @@ async function transfer() {
       <h3>
         {{ $t('migrate_old_domain_notice') }}
       </h3>
-      <div>如果您不想此时迁移，关闭弹窗后，您可随时在“设置” -> “数据管理” 里面再次进行</div>
+      <div>如果您不想此时迁移，关闭弹窗后，您可随时在“设置” -> „Adatkezelés” menüben újra megteheted</div>
     </div>
   </Dialog>
 </template>

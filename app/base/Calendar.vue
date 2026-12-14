@@ -44,7 +44,7 @@ const highlightSet = computed(() => new Set(props.highlightedDates))
 
 const todayKey = computed(() => toDateKey(new Date()))
 
-const weekdayLabels = ['一', '二', '三', '四', '五', '六', '日']
+const weekdayLabels = ['H', 'K', 'Sze', 'Cs', 'P', 'Szo', 'V']
 
 type Cell = {
   dateKey: string
@@ -102,7 +102,7 @@ const cells = computed((): Cell[] => {
   return out
 })
 
-const monthTitle = computed(() => `${viewYear.value}年${pad2(viewMonth.value + 1)}月`)
+const monthTitle = computed(() => `${viewYear.value}. ${pad2(viewMonth.value + 1)}.`)
 
 const displayCells = computed(() => (viewMode.value === 'week' ? weekCells.value : cells.value))
 
@@ -150,7 +150,7 @@ function onSelectCell(cell: Cell) {
 <template>
   <div class="study-calendar">
     <div class="cal-header">
-      <BaseButton v-if="viewMode === 'month'" type="info" size="small" @click="prevMonth" aria-label="上月">
+      <BaseButton v-if="viewMode === 'month'" type="info" size="small" @click="prevMonth" aria-label="Előző hónap">
         ‹
       </BaseButton>
       <div v-else class="cal-header-lead" aria-hidden="true" />
@@ -167,12 +167,12 @@ function onSelectCell(cell: Cell) {
           type="info"
           size="small"
           class="cal-toggle"
-          :title="viewMode === 'week' ? '展开月视图' : '回到周视图'"
+          :title="viewMode === 'week' ? 'Havi nézet' : 'Vissza a heti nézethez'"
           @click="toggleViewMode"
         >
-          {{ viewMode === 'week' ? '月' : '周' }}
+          {{ viewMode === 'week' ? 'Hónap' : 'Hét' }}
         </BaseButton>
-        <BaseButton v-if="viewMode === 'month'" type="info" size="small" @click="nextMonth" aria-label="下月">
+        <BaseButton v-if="viewMode === 'month'" type="info" size="small" @click="nextMonth" aria-label="Következő hónap">
           ›
         </BaseButton>
       </div>

@@ -57,7 +57,7 @@ type SaveLocalAndSyncOptions = {
   canSyncRemote?: boolean
 }
 
-const DICT_SYNC_BLOCK_REASON = '检测到自定义文章里面有自定义音频，无法使用同步功能'
+const DICT_SYNC_BLOCK_REASON = 'Saját hangot találtunk a saját szövegekben, ezért a szinkronizálás nem használható'
 
 const ALL_SYNC_TYPES: SyncDataType[] = [
   SyncDataType.dict,

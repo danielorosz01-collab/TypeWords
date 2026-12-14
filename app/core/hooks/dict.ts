@@ -149,7 +149,7 @@ export function getCurrentStudyWord(): TaskWords {
 
   if (words?.length) {
     const settingStore = useSettingStore()
-    //忽略列表：简单词或已掌握
+    //忽略列表：简单词或Megtanult
     const ignoreSet = [store.allIgnoreWordsSet, store.knownWordsSet][settingStore.ignoreSimpleWord ? 0 : 1]
     const perDay = dict.perDayStudyNumber
     const start = isTest ? 1 : dict.lastLearnIndex

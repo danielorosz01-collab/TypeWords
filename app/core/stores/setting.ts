@@ -14,7 +14,7 @@ export interface SettingState {
   sentenceSoundVolume: number
   sentenceSoundSpeed: number
   wordReviewRatio: number // 单词复习比例
-  autoAddRandomReviewWhenNoDue: boolean // 无到期词时自动加入随机复习
+  autoAddRandomReviewWhenNoDue: boolean // 无到期词时自动Véletlen ismétlés hozzáadása
 
   articleSound: boolean
   articleAutoPlayNext: boolean
@@ -37,7 +37,7 @@ export interface SettingState {
   //@deprecated 没有意义
   allowWordTip: boolean // 默写时时否允许查看提示
   waitTimeForChangeWord: number // 切下一个词的等待时间（自动模式）
-  spaceCooldownTime: number // 空格冷却时间（手动模式，单词完成后忽略空格键的时间）
+  spaceCooldownTime: number // Szóköz várakozási ideje（手动模式，单词完成后忽略空格键的时间）
   fontSize: {
     articleForeignFontSize: number
     articleTranslateFontSize: number
@@ -75,7 +75,7 @@ export interface SettingState {
   identifyMethod: IdentifyMethod
   _ignoreWatch: boolean //忽略监听，避免重复保存和上传
   ttsVoiceMap: { key: string; voice: string }[] // 浏览器 TTS 声色映射，key 为 OS+浏览器组合（如 mac+chrome）
-  showEtymologyAndRelWords: boolean // 显示词源和相关词
+  showEtymologyAndRelWords: boolean // Szóeredet és rokon szavak mutatása
   showWordQuestion: boolean //显示单词选项
   alwaysShowNote: boolean //显示单词选项
 }
@@ -190,7 +190,7 @@ export const useSettingStore = defineStore('setting', {
           }
           resolve(null)
         } catch (e) {
-          console.error('读取本地设置数据失败', e)
+          console.error('Nem sikerült beolvasni a helyi beállításokat', e)
           resolve(null)
         }
       })

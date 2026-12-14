@@ -4,7 +4,7 @@ import WeChat from '@/components/channel-icons/WeChat.vue'
 import { APP_NAME, GITHUB, Origin } from '@/core/config/env.ts'
 import ConflictNoticeText from '@/components/dialog/ConflictNoticeText.vue'
 
-let title = APP_NAME + ' 常见问题解答'
+let title = APP_NAME + ' Gyakori kérdések'
 let route = useRoute()
 useSeoMeta({
   title: title,
@@ -24,11 +24,11 @@ useSeoMeta({
         <div class="font-bold text-2xl mb-6">{{ $t('faq') }}</div>
         <div class="list">
           <Collapse
-            q="数据丢失/被清空/不在了"
+            q="Eltűntek / törlődtek az adataim"
             :a="[
               '360的垃圾清理功能，清垃圾的时候会自动清理浏览器数据，网站的数据也会被清除，其他软件的同类功能也可能导致数据被清掉',
               'C盘如果被占满了，是无法保存数据的',
-              '无痕模式无法保存数据，关闭浏览器之后数据就没了',
+              'Inkognitó módban nem menthetők az adatok, a böngésző bezárása után elvesznek',
               '开户了“自动清除历史记录”选项也无法保存数据，关闭浏览器之后数据就没了',
             ]"
           >
@@ -41,7 +41,7 @@ useSeoMeta({
 
           <div class="line"></div>
 
-          <Collapse q="按删除键却返回了上一页">
+          <Collapse q="A törlés billentyű visszalép az előző oldalra">
             <ConflictNoticeText type="del" />
           </Collapse>
 

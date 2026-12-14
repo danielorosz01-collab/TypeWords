@@ -83,8 +83,8 @@ const submitAll = () => {
   const correctCount = results.filter(r => r.isCorrect).length
   const wrongCount = results.length - correctCount
 
-  console.log('最终结果：', results)
-  Toast.success(`共 ${results.length} 题，答对 ${correctCount}，答错 ${wrongCount}`)
+  console.log('Végeredmény:', results)
+  Toast.success(`Összesen ${results.length} kérdés, helyes: ${correctCount}, hibás: ${wrongCount}`)
 }
 </script>
 

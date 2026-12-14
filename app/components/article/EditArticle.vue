@@ -52,7 +52,7 @@ let failCount = $ref(0)
 let resultRef = $ref<HTMLDivElement>()
 const TranslateEngineOptions = [
   // {value: 'youdao', label: '有道'},
-  { value: 'baidu', label: '百度' },
+  { value: 'baidu', label: 'Baidu' },
 ]
 
 let editArticle = $ref<Article>(getDefaultArticle())

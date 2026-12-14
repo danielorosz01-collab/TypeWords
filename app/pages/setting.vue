@@ -179,7 +179,7 @@ function getShortcutKeyName(key: string): string {
     ChooseB: t('shortcut_choose_b'),
     ChooseC: t('shortcut_choose_c'),
     ChooseD: t('shortcut_choose_d'),
-    WordTestingNext: '单词测试下一个',
+    WordTestingNext: 'Szóteszt: következő',
     SelfTestingChooseA: t('shortcut_self_testing_choose_a'),
     SelfTestingChooseB: t('shortcut_self_testing_choose_b'),
     SelfTestingChooseC: t('shortcut_self_testing_choose_c'),
@@ -559,10 +559,10 @@ function disable360() {
   let disabled = localStorage.getItem('disable360')
   if (disabled) {
     localStorage.removeItem('disable360')
-    Toast.success('已清除')
+    Toast.success('Törölve')
   } else {
     localStorage.setItem('disable360', '1')
-    Toast.success('已设置')
+    Toast.success('Beállítva')
   }
 }
 </script>
@@ -661,13 +661,13 @@ function disable360() {
                 title="不要乱点，点击后会使导出功能失效，仅适用于： Mac 版本 360 极速浏览器"
                 @confirm="disable360"
               >
-                <BaseButton size="large" type="info">跳过导出</BaseButton>
+                <BaseButton size="large" type="info">Exportálás kihagyása</BaseButton>
               </PopConfirm>
             </div>
           </div>
 
           <div v-if="tabIndex === 6">
-            <p class="text-red font-bold">过时功能：由于经常同步失败，不再推荐继续使用，请等待官方同步功能</p>
+            <p class="text-red font-bold">Elavult funkció: gyakran nem sikerül a szinkronizálás, ezért nem ajánlott; várj a hivatalos szinkronizálásra</p>
             <!--          Supabase 设置  -->
             <SettingItem :title="$t('supabase_config')" :desc="$t('supabase_config_desc')">
               <div v-if="sbStatus.status !== 'idle'" class="mt-2 text-sm">

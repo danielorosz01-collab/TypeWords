@@ -79,7 +79,7 @@ async function loadPracticeCache() {
   } catch (error) {
     if (!(error instanceof UnsupportedPracticeCacheVersionError)) throw error
     unsupportedCacheVersion = true
-    Toast.error('练习缓存来自更高版本，请升级后再继续')
+    Toast.error('A gyakorlási adat újabb verzióból származik, frissíts a folytatáshoz')
     return null
   }
 }
@@ -87,12 +87,12 @@ async function loadPracticeCache() {
 const shouldShowDialogPracticeMode = [WordPracticeMode.Shuffle, WordPracticeMode.ShuffleWordsTest]
 
 useSeoMeta({
-  title: `在线背单词与英语打字练习｜${APP_NAME}`,
-  description: '在电脑上选择 CET-4、CET-6、考研、GRE、IELTS 等词库，通过键盘跟打、拼写和科学间隔复习高效背单词。',
-  ogTitle: `在线背单词与英语打字练习｜${APP_NAME}`,
-  ogDescription: '在电脑上用键盘打字背单词，支持 50+ 词库和科学间隔复习。',
-  twitterTitle: `在线背单词与英语打字练习｜${APP_NAME}`,
-  twitterDescription: '在电脑上用键盘打字背单词，支持 50+ 词库和科学间隔复习。',
+  title: `Angol szótanulás és gépelés | ${APP_NAME}`,
+  description: 'Tanulj angol szavakat gépeléssel, betűzéssel és tudományos ismétléssel, magyar jelentésekkel.',
+  ogTitle: `Angol szótanulás és gépelés | ${APP_NAME}`,
+  ogDescription: 'Angol szótanulás gépeléssel, magyar jelentésekkel és tudományos ismétléssel.',
+  twitterTitle: `Angol szótanulás és gépelés | ${APP_NAME}`,
+  twitterDescription: 'Angol szótanulás gépeléssel, magyar jelentésekkel és tudományos ismétléssel.',
 })
 
 let practiceData = $ref<PracticeWordCache>({
@@ -115,9 +115,9 @@ function toggleAutoAddRandomReview(enabled: boolean) {
   const result = refreshStudyTask()
   if (!enabled) return
   if (result.randomReviewCount > 0) {
-    Toast.success(`已将 ${result.randomReviewCount} 个随机复习词加入本次学习`)
+    Toast.success(`${result.randomReviewCount} véletlen ismétlendő szó hozzáadva a mostani tanuláshoz`)
   } else {
-    Toast.warning('暂无单词可以复习，先学习一些新词后再来看看吧')
+    Toast.warning('Még nincs ismételhető szó, előbb tanulj néhány újat')
   }
 }
 
@@ -134,21 +134,21 @@ const reviewWordLimit = $computed(() => {
 const reviewWordTip = $computed(() => {
   const dailyGoal = store.sdict.perDayStudyNumber
   const actualCount = practiceData?.taskWords?.review?.length ?? 0
-  const rule = `复习词来自记忆曲线中今天及以前到期的已学单词，并会排除本组新词、已掌握词和已忽略词。“${effectiveReviewRatio} 倍”只决定数量上限：每日新词目标 ${dailyGoal} × ${effectiveReviewRatio}，本组最多安排 ${reviewWordLimit} 个。\n`
+  const rule = `Az ismétlendő szavak a felejtési görbe szerint mára vagy korábbra esedékes, már tanult szavak (kivéve az új, a megtanult és a kihagyott szavakat). A „${effectiveReviewRatio}×” csak a felső határt adja meg: napi új szó cél ${dailyGoal} × ${effectiveReviewRatio}, ebben a csoportban legfeljebb ${reviewWordLimit}.\n`
 
   if (isSaveData) {
-    return `${rule}当前是已生成的未完成任务，共安排 ${actualCount} 个复习词；\n实际数量取决于任务生成时符合条件的到期词，不会用未到期词补足。`
+    return `${rule}Ez egy már elkészült, befejezetlen feladat, ${actualCount} ismétlendő szóval;\na tényleges szám az akkor esedékes szavaktól függ, nem esedékesekkel nem tölti fel.`
   }
   if (reviewWordLimit === 0) {
-    return `${rule}当前数量上限为 0，因此本组不安排复习词。`
+    return `${rule}A felső határ 0, ezért ebben a csoportban nincs ismétlés.`
   }
   if (dueReviewCount === 0 && actualCount > 0) {
-    return `${rule}当前没有到期复习词，已按“加入随机复习”设置从已学单词中随机加入 ${actualCount} 个。`
+    return `${rule}Nincs esedékes szó, ezért a „Véletlen ismétlés” beállítás szerint ${actualCount} tanult szót adtunk hozzá véletlenszerűen.`
   }
   if (actualCount < reviewWordLimit) {
-    return `${rule}当前只有 ${actualCount} 个符合条件的到期词，因此本组安排 ${actualCount} 个，不会用未到期词补足。`
+    return `${rule}Csak ${actualCount} esedékes szó van, ezért ennyi kerül ebbe a csoportba, nem esedékesekkel nem tölti fel.`
   }
-  return `${rule}当前本组安排 ${actualCount} 个，已达到数量上限。`
+  return `${rule}Ebben a csoportban ${actualCount} szó van, elérte a felső határt.`
 })
 
 async function resetCacheData() {
@@ -176,14 +176,14 @@ watch(
         })
         tour.addStep({
           id: 'step1',
-          text: '点击这里选择一本词典开始学习',
+          text: 'Kattints ide, és válassz egy szótárat a tanuláshoz',
           attachTo: {
             element: '#step1',
             on: 'bottom',
           },
           buttons: [
             {
-              text: `下一步（1/${TourConfig.total}）`,
+              text: `Következő (1/${TourConfig.total})`,
               action() {
                 tour.next()
                 router.push('/dict-list')
@@ -257,13 +257,13 @@ async function init() {
 
 async function startPractice(practiceMode: WordPracticeMode, resetCache: boolean = false): Promise<void> {
   if (unsupportedCacheVersion) {
-    Toast.error('当前客户端无法读取这份练习缓存，请升级后再继续')
+    Toast.error('Ez a verzió nem tudja beolvasni a gyakorlási adatot, frissíts a folytatáshoz')
     return
   }
   if (practiceMode === WordPracticeMode.Custom) {
     const activeCustomFlowId = getActiveCustomFlowId()
     if (!activeCustomFlowId || !getUserFlow(activeCustomFlowId)) {
-      Toast.warning('请先创建并激活一个自定义流程')
+      Toast.warning('Előbb hozz létre és kapcsolj be egy egyéni folyamatot')
       router.push('/practice-flow-editor')
       return
     }
@@ -278,7 +278,7 @@ async function startPractice(practiceMode: WordPracticeMode, resetCache: boolean
 
   if (store.sdict.id) {
     if (!store.sdict.words.length) {
-      Toast.warning('没有单词可学习！')
+      Toast.warning('Nincs tanulható szó!')
       return
     }
 
@@ -297,7 +297,7 @@ async function startPractice(practiceMode: WordPracticeMode, resetCache: boolean
     nav(WordPracticeModeUrlMap[practiceMode] + '/' + store.sdict.id, {}, practiceData)
   } else {
     window.umami?.track('no-dict')
-    Toast.warning('请先选择一本词典')
+    Toast.warning('Előbb válassz egy szótárat')
   }
 }
 
@@ -393,7 +393,7 @@ const totalDay = $computed(() => {
 })
 
 const studyDayDialogTitle = $computed(() =>
-  selectedStudyDateKey ? `${dayjs(selectedStudyDateKey).format('YYYY年M月D日')} 学习记录` : ''
+  selectedStudyDateKey ? `${dayjs(selectedStudyDateKey).format('YYYY. MM. DD.')} tanulási napló` : ''
 )
 
 function isStudyDayKeyToday(dateKey: string) {
@@ -417,7 +417,7 @@ function onSelectCalendarDate(dateKey: string) {
     const cacheKeys = [...cacheDaySpendMap.keys()]
     const keyIdx = cacheKeys.indexOf(dateKey)
     const isMultiDay = cacheKeys.length > 1
-    // 推算该天在整次练习中的角色（练习未结束，最后一天标为"学习中"而非"学习结束"）
+    // 推算该天在整次练习中的角色（练习未结束，最后一天标为"Tanulás közben"而非"Tanulás vége"）
     let sessionRole: StudyDayRow['sessionRole']
     if (!isMultiDay) {
       sessionRole = 'single'
@@ -437,7 +437,7 @@ function onSelectCalendarDate(dateKey: string) {
       sessionRole,
     })
   }
-  if (!rows.length) return Toast.info('无学习记录')
+  if (!rows.length) return Toast.info('Nincs tanulási napló')
   studyDayRecords = rows
   showStudyDayDialog = true
 }
@@ -465,7 +465,7 @@ async function handleBatchDel() {
     }
   })
   selectIds = []
-  Toast.success('删除成功！')
+  Toast.success('Sikeres törlés!')
 }
 
 function toggleSelect(item) {
@@ -478,13 +478,13 @@ function toggleSelect(item) {
 }
 
 const progressTextLeft = $computed(() => {
-  if (store.sdict.complete) return '已学完，进入总复习阶段'
-  return '当前进度：已学' + store.currentStudyProgress + '%'
+  if (store.sdict.complete) return 'Kész, jön az átfogó ismétlés'
+  return 'Haladás: ' + store.currentStudyProgress + '%'
 })
 
 function check(cb: Function) {
   if (!store.sdict.id) {
-    Toast.warning('请先选择一本词典')
+    Toast.warning('Előbb válassz egy szótárat')
   } else {
     runtimeStore.editDict = getDefaultDict(store.sdict)
     cb()
@@ -495,7 +495,7 @@ async function savePracticeSetting() {
   await resetCacheData()
   await store.changeDict(runtimeStore.editDict)
   refreshStudyTask()
-  Toast.success('修改成功')
+  Toast.success('Sikeres módosítás')
 }
 
 async function onShufflePracticeSettingOk(setting: ShufflePracticeSetting) {
@@ -531,20 +531,20 @@ async function saveLastPracticeIndex(e) {
   await resetCacheData()
   await store.changeDict(runtimeStore.editDict)
   refreshStudyTask()
-  Toast.success('修改成功')
+  Toast.success('Sikeres módosítás')
 }
 
 const { data: recommendDictList, isFetching } = useFetch(resourceWrap(DICT_LIST.WORD.RECOMMENDED)).json()
 
 const systemPracticeText = $computed(() => {
   if (settingStore.wordPracticeMode === WordPracticeMode.Free) {
-    return '开始学习'
+    return 'Tanulás indítása'
   } else if (settingStore.wordPracticeMode === WordPracticeMode.Custom) {
-    return isSaveData ? '继续自定义练习' : '开始自定义练习'
+    return isSaveData ? 'Egyéni gyakorlás folytatása' : 'Egyéni gyakorlás indítása'
   } else {
     return isSaveData
-      ? '继续' + WordPracticeModeNameMap[settingStore.wordPracticeMode]
-      : '开始' + WordPracticeModeNameMap[settingStore.wordPracticeMode]
+      ? 'Folytatás' + WordPracticeModeNameMap[settingStore.wordPracticeMode]
+      : 'Indítás' + WordPracticeModeNameMap[settingStore.wordPracticeMode]
   }
 })
 
@@ -561,7 +561,7 @@ onUnmounted(() => {
 <template>
   <BasePage>
     <div class="my-100 text-4xl font-bold text-red" v-if="isOldHost">
-      已启用新域名
+      Új domainre költöztünk
       <a class="mr-4" :href="`${Origin}/words?from_old_site=1`">{{ Origin }}</a
       >当前 2study.top 域名将在 7 月 3 号停止使用
     </div>
@@ -605,7 +605,7 @@ onUnmounted(() => {
             </BaseButton>
             <PopConfirm
               :disabled="!isSaveData"
-              title="当前存在未完成的学习任务，修改会重新生成学习任务，是否继续？"
+              title="Van befejezetlen feladatod; a módosítás újragenerálja. Folytatod?"
               @confirm="check(() => (showChangeLastPracticeIndexDialog = true))"
             >
               <BaseButton type="info" size="small" v-if="store.sdict.id">
@@ -650,7 +650,7 @@ onUnmounted(() => {
             {{ $t('words_count') }}
             <PopConfirm
               :disabled="!isSaveData"
-              title="当前存在未完成的学习任务，修改会重新生成学习任务，是否继续？"
+              title="Van befejezetlen feladatod; a módosítás újragenerálja. Folytatod?"
               @confirm="check(() => (showPracticeSettingDialog = true))"
             >
               <BaseButton type="info" size="small">{{ $t('change') }}</BaseButton>
@@ -666,7 +666,7 @@ onUnmounted(() => {
             <div class="num flex center">
               {{ practiceData?.taskWords?.review?.length }}
               <span class="text-base color-reverse-black" v-if="!practiceData?.taskWords?.review?.length"
-                >(暂无到期词)</span
+                >(nincs esedékes szó)</span
               >
             </div>
             <div class="txt flex center gap-1">
@@ -679,7 +679,7 @@ onUnmounted(() => {
               </Tooltip>
             </div>
             <div class="center gap-2 mt-1 text-sm" v-if="!isSaveData && dueReviewCount === 0">
-              <span>加入随机复习</span>
+              <span>Véletlen ismétlés hozzáadása</span>
               <Switch :model-value="settingStore.autoAddRandomReviewWhenNoDue" @change="toggleAutoAddRandomReview" />
             </div>
           </div>
@@ -771,7 +771,7 @@ onUnmounted(() => {
 
     <div class="card flex flex-col md:flex-row gap-4 xl:gap-20 p-4 md:p-6">
       <div class="flex-1 flex flex-col gap-3 min-w-0">
-        <div class="title">统计</div>
+        <div class="title">Statisztika</div>
         <div class="flex gap-3 items-center w-full">
           <div class="stat2">
             <div class="num">{{ todayTotalSpend }}</div>
@@ -801,7 +801,7 @@ onUnmounted(() => {
       <div class="flex justify-between">
         <div class="title">{{ $t('my_dictionaries') }}</div>
         <div class="flex gap-4 items-center">
-          <PopConfirm title="确认删除所有选中词典？" @confirm="handleBatchDel" v-if="selectIds.length">
+          <PopConfirm title="Biztosan törlöd az összes kijelölt szótárat?" @confirm="handleBatchDel" v-if="selectIds.length">
             <BaseIcon class="del" :title="$t('delete')">
               <DeleteIcon />
             </BaseIcon>
@@ -827,7 +827,7 @@ onUnmounted(() => {
       <div class="flex gap-4 flex-wrap mt-4">
         <Book
           :is-add="false"
-          quantifier="词"
+          quantifier="szó"
           :item="item"
           :checked="selectIds.includes(item.id)"
           @check="() => toggleSelect(item)"
@@ -850,7 +850,7 @@ onUnmounted(() => {
       <div class="flex gap-4 flex-wrap mt-4 min-h-50">
         <Book
           :is-add="false"
-          quantifier="词"
+          quantifier="szó"
           :item="item as any"
           v-for="(item, j) in recommendDictList"
           @click="goDictDetail(item as any)"
@@ -880,7 +880,7 @@ onUnmounted(() => {
       v-if="!studyDayRecords.length && !(isStudyDayKeyToday(selectedStudyDateKey) && todayCacheMs > 0)"
       class="text-gray-500 py-6 text-center"
     >
-      当日无学习记录
+      Ezen a napon nem tanultál
     </div>
     <ul v-if="studyDayRecords.length" class="study-day-list max-h-70vh overflow-y-auto space-y-3">
       <li v-for="(row, idx) in studyDayRecords" :key="idx" class="border-b border-gray-200 pb-3 last:border-0">
@@ -895,12 +895,12 @@ onUnmounted(() => {
               'bg-orange-100 text-orange-700': row.sessionRole === 'end',
             }"
           >
-            {{ { start: '学习开始', middle: '学习中', end: '学习结束' }[row.sessionRole] }}
+            {{ { start: 'Tanulás kezdete', middle: 'Tanulás közben', end: 'Tanulás vége' }[row.sessionRole] }}
           </span>
         </div>
         <div class="text-sm text-gray-600 mt-1">
-          时长 {{ msToHourMinute(row.spend) }} · 新学 {{ row.new }} · 复习 {{ row.review }} · 错词 {{ row.wrong }}
-          <template v-if="row.total"> · 共 {{ row.total }} 词</template>
+          Időtartam {{ msToHourMinute(row.spend) }} · új {{ row.new }} · ismétlés {{ row.review }} · hibás {{ row.wrong }}
+          <template v-if="row.total"> · összesen {{ row.total }} 词</template>
         </div>
       </li>
     </ul>
