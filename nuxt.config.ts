@@ -147,7 +147,7 @@ export default defineNuxtConfig({
   },
   nitro: {
     prerender: {
-      ignore: appBaseURL === '/' ? [] : [withBaseURL('/manifest.json', appBaseURL)],
+      ignore: [withBaseURL('/tanulas/', appBaseURL), ...(appBaseURL === '/' ? [] : [withBaseURL('/manifest.json', appBaseURL)])],
     },
     devProxy: {
       '/baidu': {

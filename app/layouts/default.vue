@@ -82,6 +82,10 @@ function onMouseLeave() {
             <IconFluentPin20Regular v-else class="flex-shrink-0 -transform-rotate-45" />
           </BaseIcon>
         </div>
+        <a :href="$config.app.baseURL + 'tanulas/'" class="row">
+          <IconFluentHatGraduation20Regular />
+          <span>Leckék</span>
+        </a>
         <NuxtLink to="/words" class="row">
           <IconFluentTextUnderlineDouble20Regular />
           <span>{{ $t('words') }}</span>
