@@ -28,8 +28,8 @@ const studyStats = $computed(() => {
     wrong: practiceStore.wrong,
     correct: practiceStore.total - practiceStore.wrong,
     time: msToHourMinute(practiceStore.spend),
-    date: dayjs().format('MM月DD日'),
-    dictionary: baseStore.sdict.name || '未知词书',
+    date: dayjs().format('MM.DD.'),
+    dictionary: baseStore.sdict.name || 'Ismeretlen szótár',
   }
 })
 
@@ -43,12 +43,12 @@ async function copyImageToClipboard() {
 
     if (navigator.clipboard && (window as any).ClipboardItem) {
       await navigator.clipboard.write([new (window as any).ClipboardItem({ [blob.type || 'image/png']: blob })])
-      Toass.success('图片已复制到剪贴板！')
+      Toass.success('A kép a vágólapra került!')
     } else {
       await downloadImage()
     }
   } catch (error) {
-    Toass.error('复制失败！')
+    Toass.error('A másolás nem sikerült!')
     await downloadImage()
   } finally {
     loading1 = false
@@ -77,36 +77,36 @@ const studyProgress = $computed(() => {
 
 const sentence = $computed(() => {
   let list = [
-    { en: 'Actions speak louder than words.', cn: '行动胜于言语' },
-    { en: 'Keep going, never give up!', cn: '坚持就是胜利' },
-    { en: "Where there's a will, there's a way.", cn: '有志者事竟成' },
-    { en: 'Every cloud has a silver lining.', cn: '黑暗中总有一线光明' },
-    { en: 'Time heals all wounds.', cn: '时间能治愈一切创伤' },
-    { en: 'Never say die.', cn: '永不言败' },
-    { en: 'The best is yet to come.', cn: '最好的尚未到来' },
-    { en: "Believe you can and you're halfway there.", cn: '相信你自己，你已经成功了一半' },
-    { en: 'No pain, no gain.', cn: '没有付出就没有收获' },
-    { en: 'Dream big and dare to fail.', cn: '大胆梦想，勇于失败' },
-    { en: 'Home is where the heart is.', cn: '心在哪里，家就在哪里' },
-    { en: 'Knowledge is power.', cn: '知识就是力量' },
-    { en: 'Practice makes perfect.', cn: '熟能生巧' },
-    { en: 'When in Rome, do as the Romans do.', cn: '入乡随俗' },
-    { en: 'Just do it.', cn: '只管去做' },
-    { en: 'So far, so good.', cn: '到目前为止，一切还好' },
-    { en: 'The early bird catches the worm.', cn: '早起的鸟儿有虫吃' },
-    { en: 'Every day is a new beginning.', cn: '每一天都是新的开始' },
-    { en: 'Success is a journey, not a destination.', cn: '成功是旅程，不是终点' },
-    { en: 'Your only limit is your mind.', cn: '你唯一的限制是你的思维' },
-    { en: 'A friend in need is a friend indeed.', cn: '患难见真情' },
-    { en: 'Silence is golden.', cn: '沉默是金' },
-    { en: 'Let bygones be bygones.', cn: '让过去的成为过去' },
-    { en: 'Keep calm and carry on.', cn: '保持冷静，继续前进' },
-    { en: 'Live and learn.', cn: '活到老，学到老' },
-    { en: 'Mistakes are proof that you are trying.', cn: '错误证明你在努力尝试' },
-    { en: 'Better late than never.', cn: '迟做总比不做好' },
-    { en: 'Be the change you wish to see in the world.', cn: '成为你希望在世界上看到的改变' },
-    { en: 'The journey of a thousand miles begins with a single step.', cn: '千里之行，始于足下' },
-    { en: 'When one door closes, another opens.', cn: '当一扇门关闭时，另一扇会打开' },
+    { en: 'Actions speak louder than words.', cn: 'A tett többet ér a szónál' },
+    { en: 'Keep going, never give up!', cn: 'A kitartás győzelemhez vezet' },
+    { en: "Where there's a will, there's a way.", cn: 'Akarni annyi, mint tudni' },
+    { en: 'Every cloud has a silver lining.', cn: 'A sötétben is van egy kis fény' },
+    { en: 'Time heals all wounds.', cn: 'Az idő minden sebet begyógyít' },
+    { en: 'Never say die.', cn: 'Soha ne add fel' },
+    { en: 'The best is yet to come.', cn: 'A legjobb még hátravan' },
+    { en: "Believe you can and you're halfway there.", cn: 'Higgy magadban, és félig már nyertél' },
+    { en: 'No pain, no gain.', cn: 'Munka nélkül nincs eredmény' },
+    { en: 'Dream big and dare to fail.', cn: 'Álmodj nagyot, merj hibázni' },
+    { en: 'Home is where the heart is.', cn: 'Ahol a szív, ott az otthon' },
+    { en: 'Knowledge is power.', cn: 'A tudás hatalom' },
+    { en: 'Practice makes perfect.', cn: 'Gyakorlat teszi a mestert' },
+    { en: 'When in Rome, do as the Romans do.', cn: 'Ahol vagy, ott alkalmazkodj' },
+    { en: 'Just do it.', cn: 'Csak csináld' },
+    { en: 'So far, so good.', cn: 'Eddig minden rendben' },
+    { en: 'The early bird catches the worm.', cn: 'Ki korán kel, aranyat lel' },
+    { en: 'Every day is a new beginning.', cn: 'Minden nap új kezdet' },
+    { en: 'Success is a journey, not a destination.', cn: 'A siker út, nem cél' },
+    { en: 'Your only limit is your mind.', cn: 'Az egyetlen korlát a saját gondolkodásod' },
+    { en: 'A friend in need is a friend indeed.', cn: 'Bajban ismerszik meg a barát' },
+    { en: 'Silence is golden.', cn: 'Hallgatni arany' },
+    { en: 'Let bygones be bygones.', cn: 'Ami elmúlt, elmúlt' },
+    { en: 'Keep calm and carry on.', cn: 'Maradj nyugodt, és haladj tovább' },
+    { en: 'Live and learn.', cn: 'Sosem késő tanulni' },
+    { en: 'Mistakes are proof that you are trying.', cn: 'A hiba azt jelenti, hogy próbálkozol' },
+    { en: 'Better late than never.', cn: 'Jobb későn, mint soha' },
+    { en: 'Be the change you wish to see in the world.', cn: 'Légy te a változás, amit látni szeretnél' },
+    { en: 'The journey of a thousand miles begins with a single step.', cn: 'Minden hosszú út egy lépéssel kezdődik' },
+    { en: 'When one door closes, another opens.', cn: 'Ha bezárul egy ajtó, kinyílik egy másik' },
   ]
   return list[Math.floor(Math.random() * list.length)]
 })
@@ -119,7 +119,7 @@ const sentence = $computed(() => {
   </BaseIcon>
 
   <!-- 学习总结分享图片生成对话框 -->
-  <Dialog v-model="showShareDialog" title="分享">
+  <Dialog v-model="showShareDialog" title="Megosztás">
     <div class="flex min-w-160 max-w-200 p-6 pt-0 gap-space">
       <!-- 左侧：海报预览区域 -->
       <div ref="posterEl" class="flex-1 border-r border-gray-200 bg-gray-100 rounded-xl overflow-hidden relative">
@@ -127,14 +127,14 @@ const sentence = $computed(() => {
           <div class="flex flex-col flex-1 space-y-3">
             <!-- 顶部用户信息 -->
             <div class="flex items-center">
-              <div class="ml-auto text-xs">Type Words | 英语学习</div>
+              <div class="ml-auto text-xs">Type Words | Angoltanulás</div>
             </div>
 
             <div class="bg-gray-900/30 py-4 center flex-col rounded-2xl">
               <div class="text-center mb-2 text-xl">我学习了{{ studyStats.time }} {{ baseStore.sdict.name }}</div>
               <!-- Progress Overview -->
               <div class="w-90/100 flex items-center gap-space">
-                <div class="shrink-0">进度</div>
+                <div class="shrink-0">Haladás</div>
                 <Progress :percentage="studyProgress" size="normal" />
               </div>
             </div>
@@ -143,15 +143,15 @@ const sentence = $computed(() => {
             <div class="grid grid-cols-3 gap-4">
               <div class="stat-card">
                 <div class="text-2xl font-bold">{{ studyStats.newWords }}</div>
-                <div class="text-base">新词</div>
+                <div class="text-base">Új szavak</div>
               </div>
               <div class="stat-card">
                 <div class="text-2xl font-bold">{{ studyStats.review }}</div>
-                <div class="text-base">复习</div>
+                <div class="text-base">Ismétlés</div>
               </div>
               <div class="stat-card">
                 <div class="text-2xl font-bold">{{ studyStats.wrong }}</div>
-                <div class="text-base">错词</div>
+                <div class="text-base">Hibás szavak</div>
               </div>
             </div>
 
@@ -168,7 +168,7 @@ const sentence = $computed(() => {
               <div class="space-y-2">
                 <div class="font-bold text-2xl">Type Words</div>
                 <div class="text-base">{{ Origin }}</div>
-                <div class="text-xs">一次敲击，一点进步，开源单词学习工具</div>
+                <div class="text-xs">Minden leütés egy kis előrelépés</div>
               </div>
               <img :src="withAppBaseURL('/imgs/share/qr.png')" class="w-20 w-20 rounded-md overflow-hidden" alt="" />
             </div>
@@ -187,7 +187,7 @@ const sentence = $computed(() => {
         <div class="">
           <div class="text-2xl font-bold mb-4 flex items-center">
             <span class="mr-2">🎯</span>
-            分享你的进步
+            Oszd meg a fejlődésedet
           </div>
           <div class="flex items-start">
             <span class="mr-2">🚀</span>
@@ -195,15 +195,15 @@ const sentence = $computed(() => {
           </div>
           <div class="flex items-start">
             <span class="mr-2">📸</span>
-            快来分享你的学习图片，让你的进步刷屏朋友圈，成为最受瞩目的英语学霸！😎
+            Oszd meg a tanulási képedet a barátaiddal! 😎
           </div>
           <div class="flex items-start">
             <span class="mr-2">💪</span>
-            这不只是简单的打卡，更是你秀出英语实力的舞台！
+            Mutasd meg, mennyit fejlődtél angolból!
           </div>
           <div class="flex items-start">
             <span class="mr-2">🔥</span>
-            分享你的学习记录，收获朋友们的点赞和认可，让你的朋友圈也掀起一股英语学习的热潮！
+            Oszd meg a tanulási naplódat, és inspiráld a barátaidat is!
           </div>
         </div>
 
@@ -214,7 +214,7 @@ const sentence = $computed(() => {
             class="flex items-center justify-start gap-space color-black px-6 py-3 bg-gray-200 rounded-lg cp hover:bg-gray-300 transition-all duration-200"
           >
             <IconMdiSparkles class="w-4 h-4 text-yellow-500" />
-            换个背景
+            Másik háttér
           </div>
 
           <!-- 分享战绩 -->
@@ -224,7 +224,7 @@ const sentence = $computed(() => {
           >
             <IconEosIconsLoading class="text-xl" v-if="loading1" />
             <IconFluentCopy20Regular class="w-5 h-5" v-else />
-            <span class="font-medium">复制到剪贴板</span>
+            <span class="font-medium">Másolás a vágólapra</span>
           </div>
 
           <div
@@ -233,7 +233,7 @@ const sentence = $computed(() => {
           >
             <IconEosIconsLoading class="text-xl" v-if="loading2" />
             <IconFluentArrowDownload20Regular class="w-5 h-5" v-else />
-            <span class="font-medium">保存高清海报</span>
+            <span class="font-medium">Kép mentése</span>
           </div>
         </div>
       </div>

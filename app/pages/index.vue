@@ -312,12 +312,7 @@ useSeoMeta({
               </div>
             </div>
 
-            <div class="mini-qr-card w-full box-border mb-3 flex sm:hidden">
-              <NuxtImg
-                src="/imgs/mini.png"
-                :alt="$t('mini_program')"
-                class="w-24 h-24 rounded-xl shrink-0 border border-[var(--hw-border)]"
-              />
+            <div v-if="false" class="mini-qr-card w-full box-border mb-3 flex sm:hidden">
               <div class="flex flex-col gap-0.5 flex-1 min-w-0">
                 <div class="text-lg font-semibold text-[var(--hw-text)]">{{ $t('mini_program') }}</div>
                 <div class="text-sm text-[var(--hw-text-3)] leading-[1.5]">{{ $t('mini_program_desc') }}</div>
@@ -515,12 +510,7 @@ useSeoMeta({
             </div>
 
             <!-- ── 小程序码 — 独立卡片（不再混入 CTA 按钮旁） ── -->
-            <div class="mini-qr-card w-full box-border flex">
-              <NuxtImg
-                src="/imgs/mini.png"
-                :alt="$t('mini_program')"
-                class="w-24 h-24 rounded-xl shrink-0 border border-[var(--hw-border)]"
-              />
+            <div v-if="false" class="mini-qr-card w-full box-border flex">
               <div class="flex flex-col gap-0.5 flex-1 min-w-0">
                 <div class="text-lg font-semibold text-[var(--hw-text)]">{{ $t('mini_program') }}</div>
                 <div class="text-sm text-[var(--hw-text-3)] leading-[1.5]">{{ $t('mini_program_desc') }}</div>

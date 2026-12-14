@@ -191,7 +191,7 @@ const encouragementText = $computed(() => {
                 </div>
               </div>
             </div>
-            <ChannelIcons />
+            <ChannelIcons v-if="false" />
           </div>
           <!-- Action Buttons -->
           <div class="summary-actions flex justify-center flex-wrap">

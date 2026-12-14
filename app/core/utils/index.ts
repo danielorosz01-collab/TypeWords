@@ -36,7 +36,7 @@ import { withAppBaseURL } from './base-url'
 dayjs.extend(duration)
 
 export function no() {
-  Toast.warning('未现实')
+  Toast.warning('Not implemented')
 }
 
 //检测多余字段;防止人为删除数据，导致数据不完整报错
@@ -84,7 +84,7 @@ export async function checkAndUpgradeSaveDict(val: any) {
         data = val
       }
       if (!data.version) {
-        let currentHash = '词典数据缺少版本号-自动备份'
+        let currentHash = 'Dict data missing version - auto backup'
         window?.umami?.track('error', currentHash)
         console.warn(currentHash)
         await saveHashSnapshot(currentHash, '')
@@ -92,7 +92,7 @@ export async function checkAndUpgradeSaveDict(val: any) {
       }
       let state: any = data.val
       if (typeof state !== 'object') {
-        let currentHash1 = '词典数据格式无效-自动备份'
+        let currentHash1 = 'Invalid dict data - auto backup'
         console.warn(currentHash1)
         window?.umami?.track('error', currentHash1)
         await saveHashSnapshot(currentHash1, '')
@@ -108,7 +108,7 @@ export async function checkAndUpgradeSaveDict(val: any) {
         return defaultState
       } else {
         // 版本不匹配时，尽量保留数据而不是直接返回默认状态
-        console.warn(`数据版本不匹配: 当前版本 ${version}, 期望版本 ${SAVE_DICT_KEY.version}，尝试保留数据`)
+        console.warn(`Data version mismatch: current ${version}, expected ${SAVE_DICT_KEY.version}, trying to keep data`)
         try {
           checkRiskKey(defaultState, state)
           // 尝试保留 bookList 数据
@@ -120,7 +120,7 @@ export async function checkAndUpgradeSaveDict(val: any) {
           }
           return defaultState
         } catch (upgradeError) {
-          let currentHash2 = '词典数据升级失败-自动备份'
+          let currentHash2 = 'Dict data upgrade failed - auto backup'
           console.error(currentHash2, upgradeError)
           window?.umami?.track('error', currentHash2 + upgradeError)
           await saveHashSnapshot(currentHash2, '')
@@ -128,7 +128,7 @@ export async function checkAndUpgradeSaveDict(val: any) {
         }
       }
     } catch (e) {
-      let currentHash3 = '词典数据解析异常-自动备份'
+      let currentHash3 = 'Dict data parse error - auto backup'
       console.error(currentHash3, e)
       window?.umami?.track('error', currentHash3 + e)
       await saveHashSnapshot(currentHash3, '')
@@ -203,7 +203,7 @@ export async function checkAndUpgradeSaveSetting(val: any) {
             }
           }
         } catch (e) {
-          console.warn('firstTime 快照回填跳过或失败，忽略并继续', e)
+          console.warn('firstTime snapshot backfill skipped or failed, continuing', e)
         }
       }
 
@@ -233,7 +233,7 @@ export async function checkAndUpgradeSaveSetting(val: any) {
       ;(defaultState as any).__updateLocalData = updateLocalData
       return defaultState
     } catch (e) {
-      let currentHash = '设置数据解析异常-自动备份'
+      let currentHash = 'Settings parse error - auto backup'
       window?.umami?.track('error', currentHash + e)
       await saveHashSnapshot(currentHash, '')
       return defaultState

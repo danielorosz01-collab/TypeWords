@@ -175,7 +175,7 @@ async function checkRemotePracticeUpdate(): Promise<boolean> {
     if (error instanceof UnsupportedPracticeCacheVersionError) {
       Toast.error('A távoli gyakorlási adat újabb verzióból származik, frissíts a folytatáshoz')
     } else {
-      console.error('[practice] 检查远端练习进度失败', error)
+      console.error('[practice] failed to check remote progress', error)
     }
     return false
   } finally {
@@ -217,7 +217,7 @@ async function reloadRemotePracticeSession(): Promise<boolean> {
     if (error instanceof UnsupportedPracticeCacheVersionError) {
       Toast.error('A távoli gyakorlási adat újabb verzióból származik, frissíts a folytatáshoz')
     } else {
-      console.error('[practice] 加载远端练习进度失败', error)
+      console.error('[practice] failed to load remote progress', error)
       Toast.error('Nem sikerült betölteni a távoli haladást, próbáld később')
     }
     return false
@@ -358,7 +358,7 @@ async function complete() {
       try {
         await dataSync.saveDictState(store.$state, { pullWhenRemoteNewer: false })
       } catch (error) {
-        console.error('[practice] 远端结算同步失败', error)
+        console.error('[practice] remote sync failed', error)
         Toast.error('A helyi összesítés kész, a távoli szinkronizálás nem sikerült, próbáld később')
       }
 
@@ -377,7 +377,7 @@ async function complete() {
       trackData.str = `name:${trackData.name},per:${trackData.per},spend:${trackData.spend},index:${trackData.index},funSpend:${trackData.funSpend}`
       window.umami?.track('endStudyWord', trackData)
     } catch (error) {
-      console.error('[practice] 本地结算失败', error)
+      console.error('[practice] local settlement failed', error)
       Toast.error('Az összesítés nem sikerült, próbáld újra')
     } finally {
       settling = false
@@ -419,7 +419,7 @@ async function savePracticeDataIns() {
       })
       knownCacheUpdatedAt = Math.max(knownCacheUpdatedAt, Date.now())
     } catch (error) {
-      console.error('[practice] 保存练习缓存失败', error)
+      console.error('[practice] failed to save practice cache', error)
       Toast.error('Nem sikerült menteni a haladást, próbáld később')
     } finally {
       runtimeStore.globalLoading = false

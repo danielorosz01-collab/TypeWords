@@ -7,7 +7,7 @@ import { APP_NAME, Origin } from '@/core/config/env.ts'
 import type { Resource } from '@/core'
 
 let route = useRoute()
-let title = APP_NAME + ' 英语学习资源分享'
+let title = APP_NAME + ' – angol tanulási források'
 useSeoMeta({
   title: title,
   description: title,
@@ -33,318 +33,54 @@ interface Category {
   subcategories?: Subcategory[]
 }
 
-// 资源分类
+// Erőforrások (magyar tanulóknak)
 const categories = ref<Category[]>([
   {
-    id: 'new-concept',
-    name: '新概念英语',
-    description: '经典英语教材，适合系统学习',
+    id: 'dict',
+    name: 'Szótárak és kiejtés',
+    description: 'Ha egy szót nem értesz, vagy hallani szeretnéd',
     resources: [
-      {
-        name: '新概念资源合集',
-        description: '',
-        difficulty: '包含后面所有的内容',
-        link: 'https://pan.quark.cn/s/6b12da160020',
-      },
-      {
-        type: 'list',
-        children: [
-          {
-            name: '新概念英青少年版',
-            description: '儿童读物',
-            difficulty: '7岁至14岁',
-          },
-          {
-            name: '新概念英语第一册',
-            description: '适合英语初学者',
-            difficulty: '入门',
-          },
-          {
-            name: '新概念英语第二册',
-            description: '基础英语学习，巩固语法和词汇',
-            difficulty: '基础',
-          },
-          {
-            name: '新概念英语第三册',
-            description: '提高英语水平，增强阅读能力',
-            difficulty: '进阶',
-          },
-          {
-            name: '新概念英语第四册',
-            description: '高级英语学习，提升综合能力',
-            difficulty: '高级',
-          },
-        ],
-      },
-      {
-        type: 'list',
-        children: [
-          {
-            name: '新概念英语1-4 教材高清 PDF',
-            description: '仅 1-4 册的教材高清扫描版 PDF',
-            difficulty: 'PDF',
-          },
-          {
-            name: '新东方新概念1-4册精讲',
-            description: '机构讲解视频',
-            difficulty: '新东方',
-          },
-          {
-            name: '新东方新概念语法精讲',
-            description: '机构讲解视频',
-            difficulty: '新东方',
-          },
-          {
-            name: '沪江新概念英语全套',
-            description: '机构讲解视频',
-            difficulty: '沪江',
-          },
-          {
-            name: '新概念其他讲解视频',
-            description: '多家机构/个人的讲解视频',
-            difficulty: '其他',
-          },
-        ],
-      },
+      { name: 'SZTAKI szótár', description: 'Gyors angol–magyar és magyar–angol szótár', difficulty: 'Minden szint', link: 'https://szotar.sztaki.hu/' },
+      { name: 'Cambridge Dictionary', description: 'Egynyelvű angol szótár példamondatokkal és brit/amerikai kiejtéssel', difficulty: 'Minden szint', link: 'https://dictionary.cambridge.org/' },
+      { name: 'YouGlish', description: 'Bármely szó kiejtése valódi YouTube-videókból', difficulty: 'Minden szint', link: 'https://youglish.com/' },
     ],
   },
   {
-    id: 'exam',
-    name: '电视/电影',
-    description: '一些不错的美/英剧，可练听力和口语',
+    id: 'learn',
+    name: 'Tanulóoldalak',
+    description: 'Ingyenes, rendszerezett leckék angoltanulóknak',
     resources: [
-      {
-        name: '经典美/英剧资源合集',
-        difficulty: '包含后面所有的内容',
-        link: 'https://v.v8l.cn/s/TG3sgVg',
-      },
-      {
-        type: 'list',
-        children: [
-          {
-            name: '老友记',
-            description: '',
-            difficulty: '喜剧 / 爱情',
-          },
-          {
-            name: '生活大爆炸',
-            description: '',
-            difficulty: '喜剧 / 爱情',
-          },
-          {
-            name: '是大臣 / 是首相',
-            description: '',
-            difficulty: '喜剧 / 讽刺',
-          },
-          {
-            name: '绝命毒师',
-            description: '',
-            difficulty: '犯罪 / 剧情',
-          },
-          {
-            name: '行尸走肉',
-            description: '',
-            difficulty: '恐怖 / 惊悚 / 丧尸',
-          },
-          {
-            name: '越狱',
-            description: '',
-            difficulty: '犯罪 / 剧情',
-          },
-          {
-            name: '火线',
-            description: '',
-            difficulty: '剧情 / 犯罪 / 惊悚',
-          },
-          {
-            name: '纸牌屋',
-            description: '',
-            difficulty: '剧情 / 棋牌馆 / 众议院要人',
-          },
-          {
-            name: '纸钞屋',
-            description: '',
-            difficulty: '剧情 / 动作 / 悬疑 / 纸房子',
-          },
-          {
-            name: '哈利波特',
-            description: '',
-            difficulty: '奇幻 / 冒险',
-          },
-          {
-            name: '良医',
-            description: '',
-            difficulty: '剧情 / 好医生 / 仁医 ',
-          },
-        ],
-      },
-      {
-        type: 'list',
-        children: [
-          {
-            name: '黑道家族',
-            description: '',
-            difficulty: '剧情 / 惊悚 / 犯罪',
-          },
-          {
-            name: '风骚律师',
-            description: '',
-            difficulty: '剧情 / 喜剧 / 犯罪',
-          },
-          {
-            name: '爱死亡和机器人',
-            description: '',
-            difficulty: '喜剧 / 科幻 / 动画 / 奇幻',
-          },
-          {
-            name: '毒枭',
-            description: '',
-            difficulty: '剧情 / 传记 / 动作 / 犯罪 ',
-          },
-          {
-            name: '西部世界',
-            description: '',
-            difficulty: '科幻 / 西部',
-          },
-          {
-            name: '破产姐妹',
-            description: '',
-            difficulty: '喜剧',
-          },
-          {
-            name: '实习医生格蕾',
-            description: '',
-            difficulty: '剧情 / 爱情',
-          },
-          {
-            name: '唐顿庄园',
-            description: '',
-            difficulty: '剧情',
-          },
-          {
-            name: '破产姐妹',
-            description: '',
-            difficulty: '喜剧',
-          },
-          {
-            name: '王冠',
-            description: '',
-            difficulty: '剧情 / 历史 / 王权 ',
-          },
-          {
-            name: '经典英文电影大片',
-            description: '',
-            difficulty: '电影',
-          },
-        ],
-      },
+      { name: 'British Council – LearnEnglish', description: 'Leckék, gyakorlatok és tesztek szintenként', difficulty: 'Minden szint', link: 'https://learnenglish.britishcouncil.org/' },
+      { name: 'BBC Learning English', description: 'Rövid videós és hanganyagos leckék, kezdőtől haladóig', difficulty: 'Minden szint', link: 'https://www.bbc.co.uk/learningenglish/' },
+      { name: 'VOA Learning English', description: 'Lassan, érthetően felolvasott hírek leirattal', difficulty: 'Középhaladó', link: 'https://learningenglish.voanews.com/' },
     ],
   },
   {
     id: 'grammar',
-    name: '语法学习',
-    description: '',
-    subcategories: [
-      {
-        name: '经典教材',
-        description: '',
-        resources: [
-          {
-            name: '英语语法新思维',
-            author: '张满胜',
-            features: '从思维角度讲解语法，注重理解而非死记硬背，分为初级、中级、高级三册，循序渐进',
-            suitable: '希望系统建立语法体系的学习者',
-            difficulty: '',
-            link: 'https://pan.quark.cn/s/d06abef6c737',
-          },
-          {
-            name: '薄冰英语语法',
-            author: '薄冰',
-            features: '老牌经典,体系完整,分类非常细,查语法点方便',
-            suitable: '中学生或基础较弱的学习者',
-            difficulty: '',
-            link: 'https://pan.quark.cn/s/30777ceba5b9',
-          },
-          // {
-          //   name: '实用英语语法',
-          //   author: '张道真',
-          //   features: '国内经典语法教材，内容详实全面，例句丰富，适合作为工具书查阅',
-          //   suitable: '需要权威参考书的学生或教师',
-          //   difficulty: '',
-          //   link: 'https://pan.baidu.com/s/xxx',
-          // },
-          {
-            name: '旋元佑语法',
-            author: '旋元佑',
-            features: '以通俗易懂的语言解析复杂语法，强调“理解逻辑”，适合突破语法难点',
-            suitable: '对传统语法教学感到枯燥，想轻松掌握核心逻辑的学习者',
-            difficulty: '繁体中文版',
-            link: 'https://pan.quark.cn/s/0d0de559794e',
-          },
-        ],
-      },
-      {
-        name: '进阶提升',
-        description: '',
-        resources: [
-          {
-            name: '剑桥英语语法(English Grammar in Use)',
-            author: '剑桥大学出版',
-            features: '分为初级、中级、高级三册，经典畅销语法自学书，解释简明且有大量练习',
-            suitable: '需要结合国际考试的学习者',
-            description: '',
-            difficulty: '中文版',
-            link: 'https://pan.quark.cn/s/d4a6ef53c04d',
-          },
-          {
-            name: 'Oxford English Grammar(牛津英语语法)',
-            author: 'Sidney Greenbaum & Gerald Nelson',
-            features: '分为基础、提升、高级三册，英式语法权威，解释清晰、例句地道，适合备考雅思/托福',
-            suitable: '想全面系统梳理语法体系的人',
-            difficulty: '英文版',
-            link: 'https://pan.quark.cn/s/ca505875e68c',
-          },
-          {
-            name: '实用英语用法(Practical English Usage)',
-            author: 'Michael Swan',
-            features: '解释非常细致，尤其适合纠正常见错误和困惑',
-            suitable: '中高级学习者，适合作为语法问题的工具书',
-            difficulty: '中文版/英文版',
-            link: 'https://pan.quark.cn/s/05006e705a77',
-          },
-        ],
-      },
+    name: 'Nyelvtan',
+    description: 'Magyarázatok és gyakorló feladatok',
+    resources: [
+      { name: 'Test-English', description: 'Nyelvtani magyarázatok és tesztek A1-től C1-ig', difficulty: 'Minden szint', link: 'https://test-english.com/' },
+      { name: 'Perfect English Grammar', description: 'Világos magyarázatok és sok gyakorlófeladat', difficulty: 'Középhaladó', link: 'https://www.perfect-english-grammar.com/' },
     ],
   },
   {
     id: 'listening',
-    name: '听力训练',
-    description: '提升英语听力水平',
+    name: 'Hallás és filmek',
+    description: 'Hallgass sokat valódi angol beszédet',
     resources: [
-      {
-        name: 'VOA慢速英语合集',
-        description: '新闻类听力材料，语速适中，内容丰富',
-        difficulty: '初级',
-        link: 'https://pan.quark.cn/s/681794bffc6e',
-      },
-      // {
-      //   name: 'BBC Learning English',
-      //   description: 'BBC官方英语学习资源，涵盖多方面内容',
-      //   difficulty: '中高级',
-      //   link: 'https://pan.baidu.com/s/xxx',
-      // },
-      {
-        name: 'TED-ED 科普动画',
-        description: 'TED-Ed 是一个专为初高中生所设计的在3到5分钟长的科普动画課程',
-        difficulty: '初级',
-        link: 'https://pan.quark.cn/s/d3d83038afb9',
-      },
-      {
-        name: '哈弗演讲',
-        description: '高质量演讲，锻炼听力同时开拓视野',
-        difficulty: '中高级',
-        link: 'https://pan.quark.cn/s/62e8d536a34f',
-      },
+      { name: 'BBC 6 Minute English', description: 'Hatperces beszélgetések hétköznapi témákról, leirattal', difficulty: 'Alap', link: 'https://www.bbc.co.uk/learningenglish/english/features/6-minute-english' },
+      { name: 'TED', description: 'Előadások angol (és sokszor magyar) felirattal', difficulty: 'Haladó', link: 'https://www.ted.com/talks' },
+      { name: 'Language Reactor', description: 'Böngészőbővítmény: kettős felirat (angol + magyar) YouTube-on és Netflixen', difficulty: 'Minden szint', link: 'https://www.languagereactor.com/' },
+    ],
+  },
+  {
+    id: 'exam',
+    name: 'Nyelvvizsga',
+    description: 'Ha nyelvvizsgára készülsz',
+    resources: [
+      { name: 'Cambridge English vizsgák', description: 'B2 First, C1 Advanced és más vizsgák leírása, mintafeladatok', difficulty: 'Haladó', link: 'https://www.cambridgeenglish.org/' },
+      { name: 'Euroexam', description: 'Magyarországon is elismert nyelvvizsga, mintafeladatokkal', difficulty: 'Középhaladó', link: 'https://www.euroexam.org/' },
     ],
   },
 ])
@@ -369,6 +105,8 @@ let qrDataUrl = $ref('')
 
 // 生成二维码并显示弹窗
 async function openLink(url: string, name?: string) {
+  window.open(url, '_blank')
+  return
   if (url === 'https://v.v8l.cn/s/TG3sgVg') {
     window.open(url, '_blank')
     return
@@ -397,7 +135,7 @@ async function openLink(url: string, name?: string) {
       <div class="text-center mb-8">
         <h1 class="text-4xl font-bold mb-4">{{ $t('resource_sharing') }}</h1>
         <p class="text-lg text-gray-600 dark:text-gray-300 max-w-3xl mx-auto">
-          以下是整理的一些英语学习资源，希望对大家有所帮助！
+          Ingyenes, megbízható oldalak, amelyek magyar angoltanulóknak is hasznosak.
         </p>
       </div>
 
@@ -466,18 +204,16 @@ async function openLink(url: string, name?: string) {
       <!-- 页面底部 -->
       <div class="mt-12 pt-8 border-t border-gray-200 dark:border-gray-700">
         <div class="card-white">
-          <div class="text-xl font-bold mb-4">温馨提示</div>
+          <div class="text-xl font-bold mb-4">Jó tanácsok</div>
           <ul class="space-y-2 text-gray-600 dark:text-gray-300">
-            <li>所有资源均来自互联网收集，仅供学习交流使用</li>
-            <li>
-              如果链接失效，请及时<a :href="`https://v.wjx.cn/vm/ev0W7fv.aspx#`" target="_blank">告知</a>，我会尽快更新
-            </li>
+            <li>A linkek külső oldalakra visznek, amelyek nem kapcsolódnak a TypeWords-höz.</li>
+            <li>Naponta 15–20 perc rendszeres gyakorlás többet ér, mint hetente egy hosszú.</li>
           </ul>
         </div>
       </div>
     </div>
 
-    <Dialog v-model="showQrDialog" title="手机扫码访问资源">
+    <Dialog v-model="showQrDialog" title="Forrás">
       <div class="w-90 p-6 pt-0 flex flex-col items-center">
         <p class="text-center text-gray-600 text-xl dark:text-gray-300">
           {{ currentResourceName }}
@@ -485,7 +221,7 @@ async function openLink(url: string, name?: string) {
         <div class="text-center">
           <img v-if="qrDataUrl" :src="qrDataUrl" alt="QR Code" class="w-70 rounded-lg shadow-md" />
         </div>
-        <p class="text-center text-gray-600 text-xl font-bold dark:text-gray-300">请在手机上打开夸克 App 扫码访问</p>
+        <p class="text-center text-gray-600 text-xl font-bold dark:text-gray-300">Olvasd be a telefonoddal</p>
       </div>
     </Dialog>
   </BasePage>

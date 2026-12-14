@@ -28,9 +28,7 @@ withDefaults(
           <ul class="m-0">
             <li>{{ $t('try_incognito_mode') }}</li>
             <li>
-              {{ $t('incognito_not_working')
-              }}<span class="color-link mx-1 cp" @click="jump2Feedback">{{ $t('click_here') }}</span
-              >{{ $t('feedback_or_wechat') }}<WeChat />
+              {{ $t('incognito_not_working') }} {{ $t('feedback_or_wechat') }}
             </li>
             <li>{{ $t('incognito_working') }}</li>
             <li>{{ $t('disable_plugin_or_exclude') }}</li>

@@ -658,7 +658,7 @@ function disable360() {
                 <BaseButton size="large">{{ $t('clear_all_data') }}</BaseButton>
               </PopConfirm>
               <PopConfirm
-                title="不要乱点，点击后会使导出功能失效，仅适用于： Mac 版本 360 极速浏览器"
+                title="Csak akkor kattints, ha a Mac-es 360 böngészőt használod: ez kikapcsolja az exportálást"
                 @confirm="disable360"
               >
                 <BaseButton size="large" type="info">Exportálás kihagyása</BaseButton>

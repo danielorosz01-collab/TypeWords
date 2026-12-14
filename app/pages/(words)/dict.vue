@@ -418,16 +418,16 @@ async function exportXlsxData() {
   let sheetData = list.map(v => {
     let t = word2Str(v)
     return {
-      单词: t.word,
-      '音标①': t.phonetic0,
-      '音标②': t.phonetic1,
-      笔记: t.note,
-      翻译: t.trans,
-      例句: t.sentences,
-      短语: t.phrases,
-      近义词: t.synos,
-      同根词: t.relWords,
-      词源: t.etymology,
+      Szó: t.word,
+      'Kiejtés (brit)': t.phonetic0,
+      'Kiejtés (amerikai)': t.phonetic1,
+      Jegyzet: t.note,
+      Jelentés: t.trans,
+      Példamondatok: t.sentences,
+      Kifejezések: t.phrases,
+      Szinonimák: t.synos,
+      'Rokon szavak': t.relWords,
+      Szóeredet: t.etymology,
     }
   })
   wb.Sheets['Sheet1'] = XLSX.utils.json_to_sheet(sheetData)

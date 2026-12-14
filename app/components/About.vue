@@ -15,15 +15,8 @@ import WeChat from '@/components/channel-icons/WeChat.vue'
     </p>
     <div class="flex flex-col gap-2 mt-20">
       <div class="">Gyakori kérdések: <RouterLink to="/help">Gyakori kérdések</RouterLink></div>
-      <div class="flex items-center">{{ $t('about_wechat_feedback') }}<WeChat /></div>
-      <div class="">
-        {{ $t('about_ticket_feedback')
-        }}<a :href="`https://v.wjx.cn/vm/ev0W7fv.aspx#`" target="_blank">https://v.wjx.cn/vm/ev0W7fv.aspx#</a>
-      </div>
-      <div class="flex items-center">
-        {{ $t('about_other_channels') }}
-        <ChannelIcons type="horizontal" :share="false" :wechat="false" :github="false" />
-      </div>
+      
+      <div>Ez a TypeWords magyarított változata (angol–magyar szótárakkal).</div>
     </div>
   </div>
 </template>

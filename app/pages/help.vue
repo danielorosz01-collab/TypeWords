@@ -26,10 +26,10 @@ useSeoMeta({
           <Collapse
             q="Eltűntek / törlődtek az adataim"
             :a="[
-              '360的垃圾清理功能，清垃圾的时候会自动清理浏览器数据，网站的数据也会被清除，其他软件的同类功能也可能导致数据被清掉',
-              'C盘如果被占满了，是无法保存数据的',
+              'A tisztítóprogramok (pl. CCleaner) a böngészőadatokkal együtt az oldal adatait is törölhetik',
+              'Ha betelt a meghajtó, az adatok nem menthetők',
               'Inkognitó módban nem menthetők az adatok, a böngésző bezárása után elvesznek',
-              '开户了“自动清除历史记录”选项也无法保存数据，关闭浏览器之后数据就没了',
+              'Ha be van kapcsolva az „előzmények automatikus törlése”, a böngésző bezárásakor elvesznek az adatok',
             ]"
           >
           </Collapse>
@@ -92,10 +92,6 @@ useSeoMeta({
           <div class="line"></div>
 
           <Collapse :q="$t('qa13_a')" :a="[$t('qa13_q1'), $t('qa13_q2'), $t('qa13_q3'), $t('qa13_q4')]">
-            <div class="flex items-center">
-              {{ $t('wechat_group') }}：
-              <WeChat />
-            </div>
             <p>
               {{ $t('github_address') }}： <a :href="GITHUB" target="_blank">{{ GITHUB }}</a>
             </p>
