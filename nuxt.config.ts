@@ -54,9 +54,9 @@ export default defineNuxtConfig({
     baseURL: appBaseURL,
     // keepalive: true,
     head: {
-      title: 'Type Words — 免费英语单词练习 | Free English Typing Practice', // default fallback title
+      title: 'Type Words — Angol szógyakorlás gépeléssel', // default fallback title
       htmlAttrs: {
-        lang: 'zh-CN',
+        lang: 'hu',
       },
       link: [{ rel: 'icon', type: 'image/x-icon', href: '/favicon.ico' }],
     },
@@ -93,6 +93,7 @@ export default defineNuxtConfig({
   // i18n 配置
   i18n: {
     locales: [
+      { code: 'hu', language: 'hu-HU', file: 'hu.json', name: 'Magyar' },
       { code: 'en', language: 'en-US', file: 'en.json', name: 'English' },
       { code: 'zh', language: 'zh-CN', file: 'zh.json', name: '中文' },
       { code: 'es', language: 'es-ES', file: 'es.json', name: 'Español' },
@@ -108,9 +109,10 @@ export default defineNuxtConfig({
       { code: 'id', language: 'id-ID', file: 'id.json', name: 'Bahasa Indonesia' },
       { code: 'tw', language: 'zh-TW', file: 'tw.json', name: '繁體中文' },
     ],
-    defaultLocale: 'zh',
+    defaultLocale: 'hu',
     // langDir:'app/i18n/',
     strategy: 'no_prefix',
+    detectBrowserLanguage: false,
   },
   // CSS
   css: ['~/assets/css/main.scss'],

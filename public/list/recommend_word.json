@@ -1,5 +1,29 @@
 [
   {
+    "id": 9001,
+    "enName": "hu-a1a2",
+    "name": "Alapszókincs A1–A2 (magyar)",
+    "description": "A leggyakoribb angol szavak magyar jelentéssel és példamondatokkal",
+    "categoryId": 100,
+    "url": "HU_A1A2.json",
+    "length": 539,
+    "language": "en",
+    "translateLanguage": "hu",
+    "version": 1,
+    "type": "word",
+    "isDefault": false,
+    "recommended": true,
+    "userId": "00000000-0000-0000-0000-000000000001",
+    "createdAt": "2026-12-14 00:00:00",
+    "updatedAt": "2026-12-14 00:00:00",
+    "cover": null,
+    "hidden": false,
+    "category": "Angol–magyar",
+    "tags": [
+      "Kezdő"
+    ]
+  },
+  {
     "id": 1,
     "enName": "cet4",
     "name": "CET-4",
@@ -19,6 +43,8 @@
     "cover": null,
     "hidden": false,
     "category": "中国考试",
-    "tags": ["大学英语"]
+    "tags": [
+      "大学英语"
+    ]
   }
 ]
