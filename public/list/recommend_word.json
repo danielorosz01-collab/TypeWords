@@ -22,5 +22,29 @@
     "tags": [
       "Kezdő"
     ]
+  },
+  {
+    "id": 9002,
+    "enName": "hu-b1",
+    "name": "Középszint B1 (magyar)",
+    "description": "Középhaladó angol szavak magyar jelentéssel és példamondatokkal",
+    "categoryId": 100,
+    "url": "HU_B1.json",
+    "length": 186,
+    "language": "en",
+    "translateLanguage": "hu",
+    "version": 1,
+    "type": "word",
+    "isDefault": false,
+    "recommended": true,
+    "userId": "00000000-0000-0000-0000-000000000001",
+    "createdAt": "2026-12-14 00:00:00",
+    "updatedAt": "2026-12-14 00:00:00",
+    "cover": null,
+    "hidden": false,
+    "category": "Angol–magyar",
+    "tags": [
+      "Középhaladó"
+    ]
   }
 ]
